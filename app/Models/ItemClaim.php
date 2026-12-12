@@ -1,0 +1,104 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\ItemClaimFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+#[Fillable([
+    'item_id',
+    'claimant_id',
+    'verified_by',
+    'secret_proof_description',
+    'ownership_proof_photo',
+    'status',
+    'admin_verification_note',
+    'handed_over_at',
+])]
+#[Hidden([
+    'secret_proof_description',
+])]
+class ItemClaim extends Model
+{
+    /** @use HasFactory<ItemClaimFactory> */
+    use HasFactory;
+
+    public const STATUS_MENUNGGU_VERIFIKASI = 'menunggu_verifikasi';
+
+    public const STATUS_DISETUJUI = 'disetujui';
+
+    public const STATUS_DITOLAK = 'ditolak';
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'secret_proof_description' => 'encrypted',
+            'handed_over_at' => 'datetime',
+        ];
+    }
+
+    /**
+     * Lost and found item being claimed.
+     *
+     * @return BelongsTo<LostFoundItem, $this>
+     */
+    public function item(): BelongsTo
+    {
+        return $this->belongsTo(LostFoundItem::class, 'item_id');
+    }
+
+    /**
+     * User submitting the ownership claim.
+     *
+     * @return BelongsTo<User, $this>
+     */
+    public function claimant(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'claimant_id');
+    }
+
+    /**
+     * Admin who verified this ownership claim.
+     *
+     * @return BelongsTo<User, $this>
+     */
+    public function verifier(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'verified_by');
+    }
+
+    /**
+     * Scope query to a specific claim verification status.
+     *
+     * @param  Builder<self>  $query
+     * @return Builder<self>
+     */
+    #[Scope]
+    protected function withStatus(Builder $query, string $status): Builder
+    {
+        return $query->where('status', $status);
+    }
+
+    /**
+     * Scope query to claims submitted by a given user.
+     *
+     * @param  Builder<self>  $query
+     * @return Builder<self>
+     */
+    #[Scope]
+    protected function claimedBy(Builder $query, int $userId): Builder
+    {
+        return $query->where('claimant_id', $userId);
+    }
+}

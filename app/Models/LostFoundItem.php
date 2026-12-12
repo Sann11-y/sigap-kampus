@@ -1,0 +1,119 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\LostFoundItemFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+#[Fillable([
+    'item_code',
+    'reporter_id',
+    'location_id',
+    'category_id',
+    'type',
+    'item_name',
+    'public_description',
+    'incident_date',
+    'storage_location',
+    'item_photo_path',
+    'status',
+])]
+class LostFoundItem extends Model
+{
+    /** @use HasFactory<LostFoundItemFactory> */
+    use HasFactory;
+
+    public const TYPE_LOST = 'lost';
+
+    public const TYPE_FOUND = 'found';
+
+    public const STATUS_DICARI = 'dicari';
+
+    public const STATUS_DIAMANKAN_DI_SARPRAS = 'diamankan_di_sarpras';
+
+    public const STATUS_PROSES_KLAIM = 'proses_klaim';
+
+    public const STATUS_SUDAH_DIKEMBALIKAN = 'sudah_dikembalikan';
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'incident_date' => 'date',
+        ];
+    }
+
+    /**
+     * User who reported this lost or found item.
+     *
+     * @return BelongsTo<User, $this>
+     */
+    public function reporter(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'reporter_id');
+    }
+
+    /**
+     * Location where the item was lost or found.
+     *
+     * @return BelongsTo<Location, $this>
+     */
+    public function location(): BelongsTo
+    {
+        return $this->belongsTo(Location::class, 'location_id');
+    }
+
+    /**
+     * Item category.
+     *
+     * @return BelongsTo<Category, $this>
+     */
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(Category::class, 'category_id');
+    }
+
+    /**
+     * Ownership claims submitted for this item.
+     *
+     * @return HasMany<ItemClaim, $this>
+     */
+    public function claims(): HasMany
+    {
+        return $this->hasMany(ItemClaim::class, 'item_id');
+    }
+
+    /**
+     * Scope query to a specific item type (lost or found).
+     *
+     * @param  Builder<self>  $query
+     * @return Builder<self>
+     */
+    #[Scope]
+    protected function ofType(Builder $query, string $type): Builder
+    {
+        return $query->where('type', $type);
+    }
+
+    /**
+     * Scope query to a specific item status.
+     *
+     * @param  Builder<self>  $query
+     * @return Builder<self>
+     */
+    #[Scope]
+    protected function withStatus(Builder $query, string $status): Builder
+    {
+        return $query->where('status', $status);
+    }
+}

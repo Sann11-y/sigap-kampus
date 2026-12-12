@@ -6,6 +6,64 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --color-sigap-primary: #0369A1;
+    --color-sigap-primary-hover: #075985;
+    --color-sigap-accent: #0284C7;
+    --color-sigap-secondary: #0F766E;
+    --color-sigap-secondary-accent: #0D9488;
+    --color-sigap-navy: #0F172A;
+    --color-sigap-slate: #1E293B;
+    --color-sigap-bg: #F8FAFC;
+    --color-sigap-surface: #FFFFFF;
+    --color-sigap-muted: #F1F5F9;
+    --color-sigap-text-muted: #475569;
+    --color-sigap-border: #E2E8F0;
+    --color-sigap-border-strong: #CBD5E1;
+
+    --color-sigap-success: #0F766E;
+    --color-sigap-success-soft: #CCFBF1;
+    --color-sigap-on-success-soft: #115E59;
+
+    --color-sigap-warning: #B45309;
+    --color-sigap-warning-soft: #FEF3C7;
+    --color-sigap-on-warning-soft: #92400E;
+
+    --color-sigap-error: #B91C1C;
+    --color-sigap-error-soft: #FEE2E2;
+    --color-sigap-on-error-soft: #991B1B;
+
+    --color-sigap-info: #0369A1;
+    --color-sigap-info-soft: #E0F2FE;
+    --color-sigap-on-info-soft: #075985;
+}
+
+@layer base {
+    html {
+        color-scheme: light;
+        background-color: var(--color-sigap-bg);
+        color: var(--color-sigap-navy);
+        font-family: var(--font-sans);
+    }
+
+    h1, h2, h3, h4 {
+        font-family: var(--font-display);
+    }
+
+    a, button, input, select, textarea, [role="button"] {
+        touch-action: manipulation;
+    }
+
+    :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+        outline: 2px solid var(--color-sigap-accent);
+        outline-offset: 2px;
+    }
+}
+
+.pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
 }
