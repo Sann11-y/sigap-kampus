@@ -1,58 +1,80 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SIGAP Kampus
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Sistem Informasi Gangguan Fasilitas, Aduan, dan Penemuan Barang (*Lost & Found*)** berbasis web untuk lingkungan perguruan tinggi. Proyek ini dibangun menggunakan **Laravel 13** dan **MySQL 9.7.1** dengan penerapan keamanan basis data berlapis (*secure by design*).
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur & Pilar Keamanan Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+1. **Kontrol Akses Berlapis (RBAC, *Separation of Duties*, Anti-IDOR, & *Least Privilege*):**
+   * Empat peran terpadu melalui satu pintu masuk (`/login`): **Pelapor (Mahasiswa/Dosen)**, **Petugas/Teknisi Sarpras**, **Admin Sarpras**, dan **Superadmin**.
+   * Pemisahan tiga akun MySQL (`sigap_admin`, `sigap_app` dengan kebijakan **Zero-DELETE**, dan `sigap_readonly` khusus pembacaan *View* `v_rekap_statistik_sigap`).
+2. **Kriptografi *Data at Rest*:**
+   * *Hashing* satu arah **Bcrypt** pada kata sandi pengguna.
+   * Enkripsi pra-penyimpanan **AES-256-CBC + HMAC-SHA256** (*Laravel Encrypted Casting*) pada nomor telepon pelapor dan bukti rahasia klaim barang dengan kunci `APP_KEY` terpisah di `.env`.
+3. **Pencegahan *SQL Injection*:**
+   * Penggunaan *Eloquent ORM*, *PDO Prepared Statements* (*parameter binding*), validasi `FormRequest`, dan mode ketat `STRICT_TRANS_TABLES`.
+4. **Pencatatan Jejak Audit (*Audit Logging*) & 4 *MySQL Triggers*:**
+   * Tabel `audit_logs` bersifat *append-only* yang menangkap log aplikasi (`LOGIN_FAILED`, `ACCESS_DENIED`) serta 4 *MySQL Triggers* sisi server menggunakan fungsi forensik `USER()`.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## *Tech Stack*
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+* **Backend:** PHP 8.5, Laravel 13
+* **Database:** MySQL 9.7.1 (InnoDB, 8 Tabel 3NF, 1 *View*, 4 *Triggers*)
+* **Frontend:** Blade, Tailwind CSS v4, Preline UI Free, Vite
+* **Lingkungan Lokal:** Laravel Herd, DBngin, phpMyAdmin, VS Code, Git
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Panduan Instalasi Lokal (Untuk Anggota Tim)
 
-## Agentic Development
+### 1. Prasyarat
+Pastikan perangkat sudah terpasang **Laravel Herd** (PHP 8.5 & Node.js LTS), **DBngin** (layanan MySQL 9.7.1 aktif di *port* `3306`), dan **Git**.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
+### 2. Clone Repositori & Pasang Dependensi
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone <URL_REPOSITORI_GITHUB_SIGAP_KAMPUS>
+cd sigap-kampus
+composer install
+npm install
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 3. Konfigurasi Lingkungan (`.env`)
+Salin berkas contoh dan buat kunci aplikasi baru:
+```bash
+copy .env.example .env
+php artisan key:generate
+```
+Pastikan pada berkas `.env` lokal Anda:
+* `SESSION_DRIVER=file` dan `CACHE_STORE=file` aktif.
+* `DB_USERNAME=sigap_app` dan `DB_MIGRATION_USERNAME=sigap_admin` diisi sesuai kata sandi lokal yang Anda buat pada langkah berikutnya.
 
-## Contributing
+> **Peringatan Keamanan:** Jangan pernah melakukan *commit* berkas `.env` atau kata sandi asli ke repositori Git. Pastikan `.env` selalu tercantum pada `.gitignore`.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 4. Penyiapan Basis Data & 3 Akun MySQL 9.7.1
+1. Masuk ke konsol MySQL 9.7.1 (`mysql -u root -p`).
+2. Aktifkan izin pembuatan *trigger*:
+   ```sql
+   SET PERSIST log_bin_trust_function_creators = 1;
+   ```
+3. Jalankan skrip *template* pembuatan skema `db_sigap_kampus` dan 3 akun (`sigap_admin`, `sigap_app`, `sigap_readonly`) dari berkas `database/sql/setup_mysql_roles.example.sql` dengan mengganti kata sandi *placeholder* memakai kata sandi lokal Anda.
 
-## Code of Conduct
+### 5. Migrasi Skema, *Seeder*, & Jalankan Aset
+```bash
+php artisan migrate --database=mysql_migration --seed
+npm run dev
+```
+Akses aplikasi melalui peramban pada `http://sigap-kampus.test`.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## Alur Kolaborasi Git Tim
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+1. Selalu tarik pembaruan terbaru sebelum mulai bekerja: `git pull origin main`.
+2. Buat cabang baru untuk setiap fitur/modul (jangan *push* langsung ke `main`):
+   ```bash
+   git checkout -b fitur/nama-modul
+   ```
+3. Setelah selesai dan lolos pengujian lokal (`php artisan test`), lakukan *push* dan buat **Pull Request** ke cabang `main` untuk ditinjau.

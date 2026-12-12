@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"
+     role="img" aria-labelledby="title">
+  <title id="title">SIGAP Kampus symbol</title>
+  <g id="symbol">
+    <path fill="#0F172A" fill-rule="evenodd" d="M 228 26 L 54 26 L 28 52 L 28 122 L 54 148 L 90 148 L 130 108 L 70 108 L 70 66 L 228 66 Z"/>
+    <path fill="#0284C7" fill-rule="evenodd" d="M 28 230 L 202 230 L 228 204 L 228 134 L 202 108 L 166 108 L 126 148 L 186 148 L 186 190 L 28 190 Z"/>
+  </g>
+</svg>
