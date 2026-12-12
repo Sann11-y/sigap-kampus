@@ -235,6 +235,19 @@ class AuthAndRbacTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_login_and_dashboard_responses_disable_browser_page_caching(): void
+    {
+        $pelapor = User::factory()->pelaporMahasiswa()->create();
+
+        $loginResponse = $this->get(route('login'));
+        $loginResponse->assertOk();
+        $this->assertStringContainsString('no-store', (string) $loginResponse->headers->get('Cache-Control'));
+
+        $dashboardResponse = $this->actingAs($pelapor)->get(route('pelapor.dashboard'));
+        $dashboardResponse->assertOk();
+        $this->assertStringContainsString('no-store', (string) $dashboardResponse->headers->get('Cache-Control'));
+    }
+
     private function createUserForRole(string $role): User
     {
         return match ($role) {

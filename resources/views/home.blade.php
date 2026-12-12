@@ -9,7 +9,7 @@
         <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
             <div class="max-w-3xl">
                 <h1 class="font-display text-3xl font-bold leading-tight tracking-tight text-sigap-navy sm:text-4xl">
-                    Pelaporan Fasilitas Kampus &amp; Layanan Lost and Found dalam Satu Pintu
+                    Pelaporan Fasilitas Kampus &amp; Layanan Lost and Found
                 </h1>
                 <p class="mt-4 text-base leading-relaxed text-sigap-text-muted sm:text-lg">
                     SIGAP Kampus menghubungkan mahasiswa, dosen, teknisi, dan Admin Sarpras untuk mempercepat penanganan kerusakan fasilitas serta pengembalian barang hilang dan temuan secara terverifikasi.
