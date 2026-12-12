@@ -146,4 +146,52 @@ class FacilityReport extends Model
     {
         return $this->status === self::STATUS_MENUNGGU_VERIFIKASI;
     }
+
+    public function canBeRatedByReporter(): bool
+    {
+        return $this->status === self::STATUS_SELESAI && $this->rating === null;
+    }
+
+    public function statusLabel(): string
+    {
+        return match ($this->status) {
+            self::STATUS_MENUNGGU_VERIFIKASI => 'Menunggu Verifikasi',
+            self::STATUS_DITUGASKAN => 'Ditugaskan',
+            self::STATUS_SEDANG_DIKERJAKAN => 'Sedang Dikerjakan',
+            self::STATUS_MENUNGGU_KONFIRMASI_ADMIN => 'Menunggu Konfirmasi Admin',
+            self::STATUS_SELESAI => 'Selesai',
+            self::STATUS_DITOLAK => 'Ditolak',
+            default => ucfirst(str_replace('_', ' ', (string) $this->status)),
+        };
+    }
+
+    public function statusBadgeClass(): string
+    {
+        return match ($this->status) {
+            self::STATUS_SELESAI => 'bg-sigap-success-soft text-sigap-on-success-soft',
+            self::STATUS_DITOLAK => 'bg-sigap-error-soft text-sigap-on-error-soft',
+            self::STATUS_DITUGASKAN => 'bg-sigap-info-soft text-sigap-on-info-soft',
+            default => 'bg-sigap-warning-soft text-sigap-on-warning-soft',
+        };
+    }
+
+    public function priorityLabel(): string
+    {
+        return match ($this->priority) {
+            self::PRIORITY_RENDAH => 'Rendah',
+            self::PRIORITY_SEDANG => 'Sedang',
+            self::PRIORITY_TINGGI => 'Tinggi',
+            self::PRIORITY_DARURAT => 'Darurat',
+            default => ucfirst((string) $this->priority),
+        };
+    }
+
+    public function priorityBadgeClass(): string
+    {
+        return match ($this->priority) {
+            self::PRIORITY_DARURAT => 'bg-sigap-error-soft text-sigap-on-error-soft',
+            self::PRIORITY_TINGGI, self::PRIORITY_SEDANG => 'bg-sigap-warning-soft text-sigap-on-warning-soft',
+            default => 'bg-sigap-muted text-sigap-text-muted',
+        };
+    }
 }

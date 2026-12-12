@@ -23,8 +23,8 @@
                     Beranda
                 </a>
                 <a
-                    href="{{ route('pelapor.dashboard') }}#ringkasan-fasilitas"
-                    class="rounded-lg px-3 py-2 text-sm font-medium text-sigap-text-muted transition-colors duration-150 motion-reduce:transition-none hover:bg-sigap-muted hover:text-sigap-navy"
+                    href="{{ route('pelapor.fasilitas.index') }}"
+                    class="rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150 motion-reduce:transition-none {{ request()->routeIs('pelapor.fasilitas.*') ? 'bg-sigap-info-soft text-sigap-on-info-soft' : 'text-sigap-text-muted hover:bg-sigap-muted hover:text-sigap-navy' }}"
                 >
                     Laporan Fasilitas
                 </a>

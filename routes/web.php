@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Pelapor\DashboardController as PelaporDashboardController;
+use App\Http\Controllers\Pelapor\FacilityReportController as PelaporFacilityReportController;
 use App\Http\Controllers\Petugas\TaskDashboardController as PetugasTaskDashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Superadmin\DashboardController as SuperadminDashboardController;
@@ -34,6 +35,18 @@ Route::middleware(['auth', 'active', 'no-cache'])->group(function (): void {
         ->middleware('role:'.User::ROLE_PELAPOR)
         ->group(function (): void {
             Route::get('/dashboard', PelaporDashboardController::class)->name('dashboard');
+
+            Route::prefix('fasilitas')
+                ->name('fasilitas.')
+                ->group(function (): void {
+                    Route::get('/', [PelaporFacilityReportController::class, 'index'])->name('index');
+                    Route::get('/create', [PelaporFacilityReportController::class, 'create'])->name('create');
+                    Route::post('/', [PelaporFacilityReportController::class, 'store'])->name('store');
+                    Route::get('/{report}', [PelaporFacilityReportController::class, 'show'])->name('show');
+                    Route::get('/{report}/edit', [PelaporFacilityReportController::class, 'edit'])->name('edit');
+                    Route::patch('/{report}', [PelaporFacilityReportController::class, 'update'])->name('update');
+                    Route::post('/{report}/rating', [PelaporFacilityReportController::class, 'storeRating'])->name('rating.store');
+                });
         });
 
     Route::prefix('petugas')

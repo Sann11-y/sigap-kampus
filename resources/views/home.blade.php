@@ -52,7 +52,7 @@
                             Katalog Barang Hilang &amp; Temuan
                         </h2>
                         <p class="mt-2 text-sm leading-relaxed text-sigap-text-muted">
-                            Telusuri barang temuan yang diamankan di Pos Sarpras atau laporan barang hilang di lingkungan kampus. Klaim kepemilikan dilindungi deskripsi bukti rahasia terenkripsi AES-256.
+                            Telusuri barang temuan yang diamankan di Pos Sarpras atau laporan barang hilang di lingkungan kampus.
                         </p>
                     </div>
                     <div class="mt-6 flex flex-wrap items-center gap-3">
