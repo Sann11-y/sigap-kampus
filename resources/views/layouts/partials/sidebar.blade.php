@@ -82,6 +82,15 @@
                     Modul Operasional
                 </p>
                 <a
+                    href="{{ route('admin.fasilitas.index') }}"
+                    class="flex min-h-[44px] items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-150 motion-reduce:transition-none {{ request()->routeIs('admin.fasilitas.*') ? 'border-l-2 border-sigap-accent bg-sigap-slate text-white' : 'text-slate-300 hover:bg-sigap-slate/70 hover:text-white' }}"
+                >
+                    <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 0 0 4.486-6.336l-3.276 3.277a3.004 3.004 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085" />
+                    </svg>
+                    <span class="truncate">Laporan Fasilitas</span>
+                </a>
+                <a
                     href="{{ route('admin.lost-found.index') }}"
                     class="flex min-h-[44px] items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-150 motion-reduce:transition-none {{ request()->routeIs('admin.lost-found.*') ? 'border-l-2 border-sigap-accent bg-sigap-slate text-white' : 'text-slate-300 hover:bg-sigap-slate/70 hover:text-white' }}"
                 >
@@ -99,12 +108,39 @@
                     </svg>
                     <span class="truncate">Verifikasi Klaim</span>
                 </a>
-                @foreach (['Laporan Fasilitas', 'Master Lokasi', 'Master Kategori'] as $upcomingModule)
-                    <span class="flex min-h-[40px] cursor-not-allowed items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm text-slate-400">
-                        <span class="truncate">{{ $upcomingModule }}</span>
-                        <span class="shrink-0 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium text-slate-300">Segera</span>
-                    </span>
-                @endforeach
+
+                <p class="mt-4 mb-1 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    Master Data &amp; Rekap
+                </p>
+                <a
+                    href="{{ route('admin.locations.index') }}"
+                    class="flex min-h-[44px] items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-150 motion-reduce:transition-none {{ request()->routeIs('admin.locations.*') ? 'border-l-2 border-sigap-accent bg-sigap-slate text-white' : 'text-slate-300 hover:bg-sigap-slate/70 hover:text-white' }}"
+                >
+                    <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                    </svg>
+                    <span class="truncate">Master Lokasi</span>
+                </a>
+                <a
+                    href="{{ route('admin.categories.index') }}"
+                    class="flex min-h-[44px] items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-150 motion-reduce:transition-none {{ request()->routeIs('admin.categories.*') ? 'border-l-2 border-sigap-accent bg-sigap-slate text-white' : 'text-slate-300 hover:bg-sigap-slate/70 hover:text-white' }}"
+                >
+                    <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6Z" />
+                    </svg>
+                    <span class="truncate">Master Kategori</span>
+                </a>
+                <a
+                    href="{{ route('admin.rekap.export') }}"
+                    class="flex min-h-[44px] items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 transition-colors duration-150 motion-reduce:transition-none hover:bg-sigap-slate/70 hover:text-white"
+                >
+                    <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                    </svg>
+                    <span class="truncate">Export Rekap CSV</span>
+                </a>
             @elseif ($role === 'superadmin')
                 <a
                     href="{{ route('superadmin.dashboard') }}"
@@ -119,12 +155,24 @@
                 <p class="mt-4 mb-1 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                     Administrasi &amp; Audit
                 </p>
-                @foreach (['Manajemen Pengguna', 'Security Audit Log'] as $upcomingModule)
-                    <span class="flex min-h-[40px] cursor-not-allowed items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm text-slate-400">
-                        <span class="truncate">{{ $upcomingModule }}</span>
-                        <span class="shrink-0 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium text-slate-300">Segera</span>
-                    </span>
-                @endforeach
+                <a
+                    href="{{ route('superadmin.users.index') }}"
+                    class="flex min-h-[44px] items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-150 motion-reduce:transition-none {{ request()->routeIs('superadmin.users.*') ? 'border-l-2 border-sigap-accent bg-sigap-slate text-white' : 'text-slate-300 hover:bg-sigap-slate/70 hover:text-white' }}"
+                >
+                    <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
+                    </svg>
+                    <span class="truncate">Manajemen Pengguna</span>
+                </a>
+                <a
+                    href="{{ route('superadmin.audit-logs.index') }}"
+                    class="flex min-h-[44px] items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-150 motion-reduce:transition-none {{ request()->routeIs('superadmin.audit-logs.*') ? 'border-l-2 border-sigap-accent bg-sigap-slate text-white' : 'text-slate-300 hover:bg-sigap-slate/70 hover:text-white' }}"
+                >
+                    <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                    </svg>
+                    <span class="truncate">Security Audit Log</span>
+                </a>
             @endif
 
             <p class="mt-4 mb-1 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">

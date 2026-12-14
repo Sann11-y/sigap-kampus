@@ -56,6 +56,28 @@ class FacilityReportPolicy
             && $facilityReport->status === FacilityReport::STATUS_SEDANG_DIKERJAKAN;
     }
 
+    public function viewAnyAsAdmin(User $user): bool
+    {
+        return $user->isAdmin();
+    }
+
+    public function viewAsAdmin(User $user, FacilityReport $facilityReport): bool
+    {
+        return $user->isAdmin();
+    }
+
+    public function verifyAndAssign(User $user, FacilityReport $facilityReport): bool
+    {
+        return $user->isAdmin()
+            && $facilityReport->status === FacilityReport::STATUS_MENUNGGU_VERIFIKASI;
+    }
+
+    public function reviewCompletion(User $user, FacilityReport $facilityReport): bool
+    {
+        return $user->isAdmin()
+            && $facilityReport->status === FacilityReport::STATUS_MENUNGGU_KONFIRMASI_ADMIN;
+    }
+
     public function delete(User $user, FacilityReport $facilityReport): bool
     {
         return false;

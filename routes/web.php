@@ -1,8 +1,12 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\FacilityReportController as AdminFacilityReportController;
 use App\Http\Controllers\Admin\ItemClaimController as AdminItemClaimController;
+use App\Http\Controllers\Admin\LocationController as AdminLocationController;
 use App\Http\Controllers\Admin\LostFoundController as AdminLostFoundController;
+use App\Http\Controllers\Admin\RecapExportController as AdminRecapExportController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LostFoundController as PublicLostFoundController;
@@ -13,7 +17,9 @@ use App\Http\Controllers\Pelapor\ItemClaimController as PelaporItemClaimControll
 use App\Http\Controllers\Pelapor\LostFoundController as PelaporLostFoundController;
 use App\Http\Controllers\Petugas\TaskController as PetugasTaskController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Superadmin\AuditLogController as SuperadminAuditLogController;
 use App\Http\Controllers\Superadmin\DashboardController as SuperadminDashboardController;
+use App\Http\Controllers\Superadmin\UserController as SuperadminUserController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
@@ -98,6 +104,56 @@ Route::middleware(['auth', 'active', 'no-cache'])->group(function (): void {
         ->middleware('role:'.User::ROLE_ADMIN)
         ->group(function (): void {
             Route::get('/dashboard', AdminDashboardController::class)->name('dashboard');
+            Route::get('/rekap/export', AdminRecapExportController::class)->name('rekap.export');
+
+            Route::prefix('fasilitas')
+                ->name('fasilitas.')
+                ->group(function (): void {
+                    Route::get('/', [AdminFacilityReportController::class, 'index'])->name('index');
+                    Route::get('/{report}', [AdminFacilityReportController::class, 'show'])
+                        ->whereNumber('report')
+                        ->name('show');
+                    Route::patch('/{report}/verify', [AdminFacilityReportController::class, 'verify'])
+                        ->whereNumber('report')
+                        ->name('verify');
+                    Route::patch('/{report}/review', [AdminFacilityReportController::class, 'reviewCompletion'])
+                        ->whereNumber('report')
+                        ->name('review');
+                });
+
+            Route::prefix('locations')
+                ->name('locations.')
+                ->group(function (): void {
+                    Route::get('/', [AdminLocationController::class, 'index'])->name('index');
+                    Route::get('/create', [AdminLocationController::class, 'create'])->name('create');
+                    Route::post('/', [AdminLocationController::class, 'store'])->name('store');
+                    Route::get('/{location}/edit', [AdminLocationController::class, 'edit'])
+                        ->whereNumber('location')
+                        ->name('edit');
+                    Route::patch('/{location}', [AdminLocationController::class, 'update'])
+                        ->whereNumber('location')
+                        ->name('update');
+                    Route::patch('/{location}/toggle', [AdminLocationController::class, 'toggleActive'])
+                        ->whereNumber('location')
+                        ->name('toggle');
+                });
+
+            Route::prefix('categories')
+                ->name('categories.')
+                ->group(function (): void {
+                    Route::get('/', [AdminCategoryController::class, 'index'])->name('index');
+                    Route::get('/create', [AdminCategoryController::class, 'create'])->name('create');
+                    Route::post('/', [AdminCategoryController::class, 'store'])->name('store');
+                    Route::get('/{category}/edit', [AdminCategoryController::class, 'edit'])
+                        ->whereNumber('category')
+                        ->name('edit');
+                    Route::patch('/{category}', [AdminCategoryController::class, 'update'])
+                        ->whereNumber('category')
+                        ->name('update');
+                    Route::patch('/{category}/toggle', [AdminCategoryController::class, 'toggleActive'])
+                        ->whereNumber('category')
+                        ->name('toggle');
+                });
 
             Route::prefix('lost-found')
                 ->name('lost-found.')
@@ -123,5 +179,34 @@ Route::middleware(['auth', 'active', 'no-cache'])->group(function (): void {
         ->middleware('role:'.User::ROLE_SUPERADMIN)
         ->group(function (): void {
             Route::get('/dashboard', SuperadminDashboardController::class)->name('dashboard');
+
+            Route::prefix('users')
+                ->name('users.')
+                ->group(function (): void {
+                    Route::get('/', [SuperadminUserController::class, 'index'])->name('index');
+                    Route::get('/create', [SuperadminUserController::class, 'create'])->name('create');
+                    Route::post('/', [SuperadminUserController::class, 'store'])->name('store');
+                    Route::get('/{user}/edit', [SuperadminUserController::class, 'edit'])
+                        ->whereNumber('user')
+                        ->name('edit');
+                    Route::patch('/{user}', [SuperadminUserController::class, 'update'])
+                        ->whereNumber('user')
+                        ->name('update');
+                    Route::put('/{user}/password', [SuperadminUserController::class, 'resetPassword'])
+                        ->whereNumber('user')
+                        ->name('password.reset');
+                    Route::patch('/{user}/toggle', [SuperadminUserController::class, 'toggleActive'])
+                        ->whereNumber('user')
+                        ->name('toggle');
+                });
+
+            Route::prefix('audit-logs')
+                ->name('audit-logs.')
+                ->group(function (): void {
+                    Route::get('/', [SuperadminAuditLogController::class, 'index'])->name('index');
+                    Route::get('/{auditLog}', [SuperadminAuditLogController::class, 'show'])
+                        ->whereNumber('auditLog')
+                        ->name('show');
+                });
         });
 });
