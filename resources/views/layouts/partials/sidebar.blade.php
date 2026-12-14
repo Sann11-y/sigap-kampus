@@ -81,7 +81,25 @@
                 <p class="mt-4 mb-1 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                     Modul Operasional
                 </p>
-                @foreach (['Laporan Fasilitas', 'Katalog Lost & Found', 'Verifikasi Klaim', 'Master Lokasi', 'Master Kategori'] as $upcomingModule)
+                <a
+                    href="{{ route('admin.lost-found.index') }}"
+                    class="flex min-h-[44px] items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-150 motion-reduce:transition-none {{ request()->routeIs('admin.lost-found.*') ? 'border-l-2 border-sigap-accent bg-sigap-slate text-white' : 'text-slate-300 hover:bg-sigap-slate/70 hover:text-white' }}"
+                >
+                    <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                    </svg>
+                    <span class="truncate">Katalog Lost &amp; Found</span>
+                </a>
+                <a
+                    href="{{ route('admin.claims.index') }}"
+                    class="flex min-h-[44px] items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-150 motion-reduce:transition-none {{ request()->routeIs('admin.claims.*') ? 'border-l-2 border-sigap-accent bg-sigap-slate text-white' : 'text-slate-300 hover:bg-sigap-slate/70 hover:text-white' }}"
+                >
+                    <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+                    </svg>
+                    <span class="truncate">Verifikasi Klaim</span>
+                </a>
+                @foreach (['Laporan Fasilitas', 'Master Lokasi', 'Master Kategori'] as $upcomingModule)
                     <span class="flex min-h-[40px] cursor-not-allowed items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm text-slate-400">
                         <span class="truncate">{{ $upcomingModule }}</span>
                         <span class="shrink-0 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium text-slate-300">Segera</span>

@@ -18,8 +18,8 @@
                 Beranda
             </a>
             <a
-                href="{{ route('home') }}#lost-found-preview"
-                class="text-sm font-medium text-sigap-text-muted transition-colors duration-150 motion-reduce:transition-none hover:text-sigap-navy"
+                href="{{ route('lost-found.index') }}"
+                class="text-sm font-medium transition-colors duration-150 motion-reduce:transition-none {{ request()->routeIs('lost-found.*') ? 'text-sigap-primary' : 'text-sigap-text-muted hover:text-sigap-navy' }}"
             >
                 Lost &amp; Found
             </a>

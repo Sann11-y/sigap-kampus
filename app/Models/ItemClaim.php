@@ -101,4 +101,27 @@ class ItemClaim extends Model
     {
         return $query->where('claimant_id', $userId);
     }
+
+    public function isPending(): bool
+    {
+        return $this->status === self::STATUS_MENUNGGU_VERIFIKASI;
+    }
+
+    public function statusLabel(): string
+    {
+        return match ($this->status) {
+            self::STATUS_DISETUJUI => 'Disetujui',
+            self::STATUS_DITOLAK => 'Ditolak',
+            default => 'Menunggu Verifikasi',
+        };
+    }
+
+    public function statusBadgeClass(): string
+    {
+        return match ($this->status) {
+            self::STATUS_DISETUJUI => 'bg-sigap-success-soft text-sigap-on-success-soft',
+            self::STATUS_DITOLAK => 'bg-sigap-error-soft text-sigap-on-error-soft',
+            default => 'bg-sigap-warning-soft text-sigap-on-warning-soft',
+        };
+    }
 }

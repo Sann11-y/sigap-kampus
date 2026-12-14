@@ -116,4 +116,52 @@ class LostFoundItem extends Model
     {
         return $query->where('status', $status);
     }
+
+    public function isClaimable(): bool
+    {
+        return $this->type === self::TYPE_FOUND
+            && in_array($this->status, [self::STATUS_DIAMANKAN_DI_SARPRAS, self::STATUS_PROSES_KLAIM], true);
+    }
+
+    public function isEditableByReporter(): bool
+    {
+        return $this->status !== self::STATUS_SUDAH_DIKEMBALIKAN;
+    }
+
+    public function typeLabel(): string
+    {
+        return match ($this->type) {
+            self::TYPE_FOUND => 'Barang Temuan',
+            default => 'Barang Hilang',
+        };
+    }
+
+    public function typeBadgeClass(): string
+    {
+        return match ($this->type) {
+            self::TYPE_FOUND => 'bg-sigap-info-soft text-sigap-on-info-soft',
+            default => 'bg-sigap-warning-soft text-sigap-on-warning-soft',
+        };
+    }
+
+    public function statusLabel(): string
+    {
+        return match ($this->status) {
+            self::STATUS_DICARI => 'Dicari',
+            self::STATUS_DIAMANKAN_DI_SARPRAS => 'Diamankan di Sarpras',
+            self::STATUS_PROSES_KLAIM => 'Proses Klaim',
+            self::STATUS_SUDAH_DIKEMBALIKAN => 'Sudah Dikembalikan',
+            default => ucfirst(str_replace('_', ' ', (string) $this->status)),
+        };
+    }
+
+    public function statusBadgeClass(): string
+    {
+        return match ($this->status) {
+            self::STATUS_SUDAH_DIKEMBALIKAN => 'bg-sigap-success-soft text-sigap-on-success-soft',
+            self::STATUS_DIAMANKAN_DI_SARPRAS => 'bg-sigap-info-soft text-sigap-on-info-soft',
+            self::STATUS_PROSES_KLAIM => 'bg-sigap-warning-soft text-sigap-on-warning-soft',
+            default => 'bg-sigap-muted text-sigap-text-muted',
+        };
+    }
 }

@@ -29,10 +29,16 @@
                     Laporan Fasilitas
                 </a>
                 <a
-                    href="{{ route('home') }}#lost-found-preview"
-                    class="rounded-lg px-3 py-2 text-sm font-medium text-sigap-text-muted transition-colors duration-150 motion-reduce:transition-none hover:bg-sigap-muted hover:text-sigap-navy"
+                    href="{{ route('lost-found.index') }}"
+                    class="rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150 motion-reduce:transition-none {{ request()->routeIs('lost-found.*', 'pelapor.lost-found.*') ? 'bg-sigap-info-soft text-sigap-on-info-soft' : 'text-sigap-text-muted hover:bg-sigap-muted hover:text-sigap-navy' }}"
                 >
                     Lost &amp; Found
+                </a>
+                <a
+                    href="{{ route('pelapor.claims.index') }}"
+                    class="rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150 motion-reduce:transition-none {{ request()->routeIs('pelapor.claims.*') ? 'bg-sigap-info-soft text-sigap-on-info-soft' : 'text-sigap-text-muted hover:bg-sigap-muted hover:text-sigap-navy' }}"
+                >
+                    Klaim Saya
                 </a>
                 <a
                     href="{{ route('notifications.index') }}"

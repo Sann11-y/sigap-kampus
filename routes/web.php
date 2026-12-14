@@ -1,11 +1,16 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\ItemClaimController as AdminItemClaimController;
+use App\Http\Controllers\Admin\LostFoundController as AdminLostFoundController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LostFoundController as PublicLostFoundController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Pelapor\DashboardController as PelaporDashboardController;
 use App\Http\Controllers\Pelapor\FacilityReportController as PelaporFacilityReportController;
+use App\Http\Controllers\Pelapor\ItemClaimController as PelaporItemClaimController;
+use App\Http\Controllers\Pelapor\LostFoundController as PelaporLostFoundController;
 use App\Http\Controllers\Petugas\TaskController as PetugasTaskController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Superadmin\DashboardController as SuperadminDashboardController;
@@ -13,6 +18,15 @@ use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+
+Route::prefix('lost-found')
+    ->name('lost-found.')
+    ->group(function (): void {
+        Route::get('/', [PublicLostFoundController::class, 'index'])->name('index');
+        Route::get('/{item}', [PublicLostFoundController::class, 'show'])
+            ->whereNumber('item')
+            ->name('show');
+    });
 
 Route::middleware(['guest', 'no-cache'])->group(function (): void {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
@@ -29,6 +43,10 @@ Route::middleware(['auth', 'active', 'no-cache'])->group(function (): void {
     Route::get('/notifikasi', [NotificationController::class, 'index'])->name('notifications.index');
     Route::patch('/notifikasi/read-all', [NotificationController::class, 'markAllAsRead'])->name('notifications.read-all');
     Route::patch('/notifikasi/{notification}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
+
+    Route::post('/lost-found/{item}/claims', [PelaporItemClaimController::class, 'store'])
+        ->middleware('role:'.User::ROLE_PELAPOR)
+        ->name('pelapor.claims.store');
 
     Route::prefix('pelapor')
         ->name('pelapor.')
@@ -47,6 +65,18 @@ Route::middleware(['auth', 'active', 'no-cache'])->group(function (): void {
                     Route::patch('/{report}', [PelaporFacilityReportController::class, 'update'])->name('update');
                     Route::post('/{report}/rating', [PelaporFacilityReportController::class, 'storeRating'])->name('rating.store');
                 });
+
+            Route::prefix('lost-found')
+                ->name('lost-found.')
+                ->group(function (): void {
+                    Route::get('/', [PelaporLostFoundController::class, 'index'])->name('index');
+                    Route::get('/create', [PelaporLostFoundController::class, 'create'])->name('create');
+                    Route::post('/', [PelaporLostFoundController::class, 'store'])->name('store');
+                    Route::get('/{item}/edit', [PelaporLostFoundController::class, 'edit'])->name('edit');
+                    Route::patch('/{item}', [PelaporLostFoundController::class, 'update'])->name('update');
+                });
+
+            Route::get('/klaim-saya', [PelaporItemClaimController::class, 'index'])->name('claims.index');
         });
 
     Route::prefix('petugas')
@@ -68,6 +98,24 @@ Route::middleware(['auth', 'active', 'no-cache'])->group(function (): void {
         ->middleware('role:'.User::ROLE_ADMIN)
         ->group(function (): void {
             Route::get('/dashboard', AdminDashboardController::class)->name('dashboard');
+
+            Route::prefix('lost-found')
+                ->name('lost-found.')
+                ->group(function (): void {
+                    Route::get('/', [AdminLostFoundController::class, 'index'])->name('index');
+                    Route::get('/create', [AdminLostFoundController::class, 'create'])->name('create');
+                    Route::post('/', [AdminLostFoundController::class, 'store'])->name('store');
+                    Route::get('/{item}/edit', [AdminLostFoundController::class, 'edit'])->name('edit');
+                    Route::patch('/{item}', [AdminLostFoundController::class, 'update'])->name('update');
+                });
+
+            Route::prefix('claims')
+                ->name('claims.')
+                ->group(function (): void {
+                    Route::get('/', [AdminItemClaimController::class, 'index'])->name('index');
+                    Route::get('/{claim}', [AdminItemClaimController::class, 'show'])->name('show');
+                    Route::patch('/{claim}/verify', [AdminItemClaimController::class, 'verify'])->name('verify');
+                });
         });
 
     Route::prefix('superadmin')

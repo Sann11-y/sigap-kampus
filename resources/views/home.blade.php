@@ -57,10 +57,10 @@
                     </div>
                     <div class="mt-6 flex flex-wrap items-center gap-3">
                         <a
-                            href="#lost-found-preview"
+                            href="{{ route('lost-found.index') }}"
                             class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-sigap-border-strong bg-sigap-surface px-4 py-2.5 text-sm font-medium text-sigap-navy transition-colors duration-150 motion-reduce:transition-none hover:bg-sigap-muted"
                         >
-                            Lihat Pratinjau Barang
+                            Buka Katalog Lost &amp; Found
                         </a>
                         @guest
                             <a
@@ -139,14 +139,12 @@
                         Informasi publik terbatas pada ciri umum, lokasi kejadian, dan status barang tanpa mencantumkan identitas pelapor.
                     </p>
                 </div>
-                @guest
-                    <a
-                        href="{{ route('login') }}"
-                        class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg border border-sigap-border-strong bg-sigap-surface px-4 py-2 text-sm font-medium text-sigap-navy transition-colors duration-150 motion-reduce:transition-none hover:bg-sigap-muted"
-                    >
-                        Masuk untuk Klaim Barang
-                    </a>
-                @endguest
+                <a
+                    href="{{ route('lost-found.index') }}"
+                    class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg border border-sigap-border-strong bg-sigap-surface px-4 py-2 text-sm font-medium text-sigap-navy transition-colors duration-150 motion-reduce:transition-none hover:bg-sigap-muted"
+                >
+                    Lihat Semua Barang &rarr;
+                </a>
             </div>
 
             @if ($previewItems->isEmpty())
@@ -197,7 +195,9 @@
                                 </div>
 
                                 <h3 class="mt-2 font-display text-base font-semibold text-sigap-navy break-words">
-                                    {{ $item->item_name }}
+                                    <a href="{{ route('lost-found.show', $item) }}" class="transition-colors duration-150 motion-reduce:transition-none hover:text-sigap-primary">
+                                        {{ $item->item_name }}
+                                    </a>
                                 </h3>
 
                                 <p class="mt-1.5 line-clamp-2 text-sm text-sigap-text-muted break-words">

@@ -24,8 +24,8 @@
         </a>
 
         <a
-            href="{{ route('home') }}#lost-found-preview"
-            class="flex flex-col items-center justify-center gap-1 px-1 text-xs font-medium text-sigap-text-muted transition-colors duration-150 motion-reduce:transition-none hover:text-sigap-navy"
+            href="{{ route('lost-found.index') }}"
+            class="flex flex-col items-center justify-center gap-1 px-1 text-xs font-medium transition-colors duration-150 motion-reduce:transition-none {{ request()->routeIs('lost-found.*', 'pelapor.lost-found.*', 'pelapor.claims.*') ? 'text-sigap-primary' : 'text-sigap-text-muted hover:text-sigap-navy' }}"
         >
             <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
