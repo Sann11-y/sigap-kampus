@@ -37,6 +37,25 @@ class FacilityReportPolicy
             && $facilityReport->rating === null;
     }
 
+    public function viewTask(User $user, FacilityReport $facilityReport): bool
+    {
+        return $user->isPetugas() && $facilityReport->assigned_to === $user->id;
+    }
+
+    public function startTask(User $user, FacilityReport $facilityReport): bool
+    {
+        return $user->isPetugas()
+            && $facilityReport->assigned_to === $user->id
+            && $facilityReport->status === FacilityReport::STATUS_DITUGASKAN;
+    }
+
+    public function submitCompletion(User $user, FacilityReport $facilityReport): bool
+    {
+        return $user->isPetugas()
+            && $facilityReport->assigned_to === $user->id
+            && $facilityReport->status === FacilityReport::STATUS_SEDANG_DIKERJAKAN;
+    }
+
     public function delete(User $user, FacilityReport $facilityReport): bool
     {
         return false;

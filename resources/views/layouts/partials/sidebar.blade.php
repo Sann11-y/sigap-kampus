@@ -2,7 +2,7 @@
     $user = auth()->user();
     $role = $user->role;
     $isPetugasCompletedTab = request()->routeIs('petugas.tasks.index') && request('tab') === 'selesai';
-    $isPetugasActiveTab = request()->routeIs('petugas.tasks.index') && ! $isPetugasCompletedTab;
+    $isPetugasActiveTab = request()->routeIs('petugas.tasks.*') && ! $isPetugasCompletedTab;
 @endphp
 
 <!-- Permanent Desktop Sidebar & Mobile Preline Offcanvas Drawer -->

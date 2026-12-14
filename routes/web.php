@@ -6,7 +6,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Pelapor\DashboardController as PelaporDashboardController;
 use App\Http\Controllers\Pelapor\FacilityReportController as PelaporFacilityReportController;
-use App\Http\Controllers\Petugas\TaskDashboardController as PetugasTaskDashboardController;
+use App\Http\Controllers\Petugas\TaskController as PetugasTaskController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Superadmin\DashboardController as SuperadminDashboardController;
 use App\Models\User;
@@ -53,7 +53,14 @@ Route::middleware(['auth', 'active', 'no-cache'])->group(function (): void {
         ->name('petugas.')
         ->middleware('role:'.User::ROLE_PETUGAS)
         ->group(function (): void {
-            Route::get('/tasks', PetugasTaskDashboardController::class)->name('tasks.index');
+            Route::prefix('tasks')
+                ->name('tasks.')
+                ->group(function (): void {
+                    Route::get('/', [PetugasTaskController::class, 'index'])->name('index');
+                    Route::get('/{report}', [PetugasTaskController::class, 'show'])->name('show');
+                    Route::patch('/{report}/start', [PetugasTaskController::class, 'start'])->name('start');
+                    Route::post('/{report}/complete', [PetugasTaskController::class, 'complete'])->name('complete');
+                });
         });
 
     Route::prefix('admin')

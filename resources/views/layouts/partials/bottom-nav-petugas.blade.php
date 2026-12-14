@@ -1,6 +1,6 @@
 @php
     $isCompletedTab = request()->routeIs('petugas.tasks.index') && request('tab') === 'selesai';
-    $isActiveTasksTab = request()->routeIs('petugas.tasks.index') && ! $isCompletedTab;
+    $isActiveTasksTab = request()->routeIs('petugas.tasks.*') && ! $isCompletedTab;
 @endphp
 
 <nav
