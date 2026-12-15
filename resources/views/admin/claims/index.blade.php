@@ -17,9 +17,6 @@
         <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
                 <h1 class="font-display text-2xl font-bold text-sigap-navy">Antrean Verifikasi Klaim Barang</h1>
-                <p class="mt-1 text-sm text-sigap-text-muted">
-                    Hanya Admin Sarpras yang berwenang mendekripsi <span class="font-mono text-xs">secret_proof_description</span> (AES-256-CBC) pada layar detail verifikasi.
-                </p>
             </div>
         </div>
 

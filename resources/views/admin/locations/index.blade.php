@@ -8,9 +8,6 @@
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
                 <h1 class="font-display text-2xl font-bold text-sigap-navy">Master Lokasi Kampus</h1>
-                <p class="mt-1 text-sm text-sigap-text-muted">
-                    Kelola daftar gedung, lantai, dan ruangan dengan <span class="font-medium text-sigap-navy">Soft Deactivation</span> (tanpa penghapusan permanen).
-                </p>
             </div>
             <a
                 href="{{ route('admin.locations.create') }}"

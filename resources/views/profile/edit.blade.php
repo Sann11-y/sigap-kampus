@@ -8,7 +8,7 @@
         <div>
             <h1 class="font-display text-2xl font-bold text-sigap-navy">Profil Akun</h1>
             <p class="mt-1 text-sm text-sigap-text-muted">
-                Identitas akademik dan peran akun bersifat paten. Anda dapat memperbarui nomor telepon (dienkripsi AES-256-CBC), foto avatar, dan kata sandi.
+                Identitas akademik dan peran akun bersifat paten. Anda dapat memperbarui nomor telepon, foto avatar, dan kata sandi.
             </p>
         </div>
 
@@ -87,10 +87,6 @@
                     <h2 class="font-display text-lg font-semibold text-sigap-navy">
                         Kontak Terenkripsi &amp; Foto Profil
                     </h2>
-                    <p class="mt-1 text-sm text-sigap-text-muted">
-                        Nomor telepon dienkripsi menggunakan AES-256-CBC sebelum disimpan ke basis data.
-                    </p>
-
                     <form method="POST" action="{{ route('profile.update') }}" enctype="multipart/form-data" class="mt-5 space-y-5">
                         @csrf
                         @method('PATCH')

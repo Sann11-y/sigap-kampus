@@ -9,7 +9,7 @@
             <div>
                 <h1 class="font-display text-2xl font-bold text-sigap-navy">Dashboard Keamanan &amp; Akun</h1>
                 <p class="mt-1 text-sm text-sigap-text-muted">
-                    Manajemen akun 4 peran dan pemantauan jejak audit keamanan secara read-only sesuai prinsip Separation of Duties.
+                    Manajemen akun 4 peran dan pemantauan jejak audit keamanan secara read-only
                 </p>
             </div>
             <div class="flex flex-wrap items-center gap-2">

@@ -9,7 +9,7 @@
             <div>
                 <h1 class="font-display text-2xl font-bold text-sigap-navy">Master Kategori Fasilitas &amp; Barang</h1>
                 <p class="mt-1 text-sm text-sigap-text-muted">
-                    Kelola kategori untuk laporan fasilitas dan katalog Lost &amp; Found menggunakan <span class="font-medium text-sigap-navy">Soft Deactivation</span> (tanpa hapus permanen).
+                    Kelola kategori untuk laporan fasilitas dan katalog Lost 
                 </p>
             </div>
             <a

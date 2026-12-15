@@ -33,20 +33,7 @@
                     Akses terpadu bagi Pelapor (Mahasiswa &amp; Dosen), Petugas Sarpras, Admin Sarpras, dan Superadmin dengan pemisahan peran otomatis.
                 </p>
 
-                <dl class="mt-8 space-y-3 border-t border-white/10 pt-6 text-sm">
-                    <div class="flex items-start justify-between gap-4">
-                        <dt class="text-slate-400">Perlindungan Data</dt>
-                        <dd class="text-end font-medium text-white">AES-256-CBC &amp; Bcrypt</dd>
-                    </div>
-                    <div class="flex items-start justify-between gap-4">
-                        <dt class="text-slate-400">Kontrol Akses</dt>
-                        <dd class="text-end font-medium text-white">RBAC 4 Peran &amp; Anti-IDOR</dd>
-                    </div>
-                    <div class="flex items-start justify-between gap-4">
-                        <dt class="text-slate-400">Pencatatan Keamanan</dt>
-                        <dd class="text-end font-medium text-white">Audit Log 2 Lapis</dd>
-                    </div>
-                </dl>
+            
             </div>
 
             <p class="text-xs text-slate-400">
@@ -79,7 +66,7 @@
                             Masuk ke Akun Anda
                         </h2>
                         <p class="mt-1 text-sm text-sigap-text-muted">
-                            Gunakan alamat email kampus atau NIM / NIDN / NIP yang terdaftar.
+                            Gunakan alamat email kampus atau NIM / NIP yang terdaftar.
                         </p>
                     </div>
 
@@ -90,7 +77,7 @@
 
                         <div>
                             <label for="login" class="mb-1.5 block text-sm font-medium text-sigap-navy">
-                                Email atau NIM / NIDN / NIP
+                                Email atau NIM / NIP
                             </label>
                             <input
                                 id="login"
@@ -140,19 +127,6 @@
                             @enderror
                         </div>
 
-                        <div class="flex items-center justify-between gap-3">
-                            <label for="remember" class="inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 text-sm text-sigap-text-muted">
-                                <input
-                                    id="remember"
-                                    name="remember"
-                                    type="checkbox"
-                                    value="1"
-                                    @checked(old('remember'))
-                                    class="size-4 rounded border-sigap-border-strong text-sigap-primary"
-                                >
-                                <span>Ingat sesi saya</span>
-                            </label>
-                        </div>
 
                         <button
                             type="submit"

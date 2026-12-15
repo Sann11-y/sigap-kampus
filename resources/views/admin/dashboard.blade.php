@@ -9,7 +9,7 @@
             <div>
                 <h1 class="font-display text-2xl font-bold text-sigap-navy">Dashboard Admin Sarpras</h1>
                 <p class="mt-1 text-sm text-sigap-text-muted">
-                    Statistik operasional langsung dari view <span class="font-mono text-xs">v_rekap_statistik_sigap</span> serta kendali verifikasi tiket, master data, dan rekap CSV.
+                    Statistik operasional serta kendali verifikasi tiket, master data, dan rekap CSV.
                 </p>
             </div>
             <div class="flex flex-wrap items-center gap-2">

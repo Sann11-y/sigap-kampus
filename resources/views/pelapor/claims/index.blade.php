@@ -18,7 +18,7 @@
             <div>
                 <h1 class="font-display text-2xl font-bold text-sigap-navy">Daftar Klaim Barang Saya</h1>
                 <p class="mt-1 text-sm text-sigap-text-muted">
-                    Pantau status verifikasi klaim barang temuan Anda. Bukti rahasia tersimpan terenkripsi AES-256-CBC dan hanya didekripsi oleh Admin Sarpras.
+                    Pantau status verifikasi klaim barang temuan Anda
                 </p>
             </div>
 
@@ -60,9 +60,6 @@
                                     </span>
                                     <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold {{ $claim->statusBadgeClass() }}">
                                         {{ $claim->statusLabel() }}
-                                    </span>
-                                    <span class="inline-flex items-center rounded-full bg-sigap-muted px-2.5 py-0.5 text-[11px] font-medium text-sigap-text-muted">
-                                        Bukti Rahasia Terenkripsi AES-256
                                     </span>
                                 </div>
 

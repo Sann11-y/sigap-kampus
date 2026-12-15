@@ -9,7 +9,7 @@
             <div>
                 <h1 class="font-display text-2xl font-bold text-sigap-navy">Manajemen Akun Pengguna</h1>
                 <p class="mt-1 text-sm text-sigap-text-muted">
-                    Buat akun lintas peran, ubah peran, reset kata sandi (Bcrypt), atau nonaktifkan akun melalui <span class="font-medium text-sigap-navy">Soft Deactivation</span>.
+                    Buat akun lintas peran, ubah peran, reset kata sandi (Bcrypt), atau nonaktifkan akun
                 </p>
             </div>
             <a
