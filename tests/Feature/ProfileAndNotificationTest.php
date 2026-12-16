@@ -179,7 +179,7 @@ class ProfileAndNotificationTest extends TestCase
             ->assertOk()
             ->assertSee('sigap-kampus-horizontal-on-dark.svg')
             ->assertSee('id="sigap-sidebar"', false)
-            ->assertSee('v_rekap_statistik_sigap');
+            ->assertSee('Dashboard Admin Sarpras');
 
         $this->actingAs($superadmin)
             ->get(route('superadmin.dashboard'))

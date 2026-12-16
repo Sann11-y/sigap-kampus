@@ -1,6 +1,7 @@
 @php
     /** @var \App\Models\FacilityReport|null $report */
     $report = $report ?? null;
+    $isEdit = $report !== null && $report->exists;
     $selectedLocationId = old('location_id', $report?->location_id);
     $selectedCategoryId = old('category_id', $report?->category_id);
 @endphp
@@ -97,7 +98,11 @@
     <div>
         <label for="damage_photo" class="mb-1.5 block text-sm font-medium text-sigap-navy">
             Foto Bukti Kerusakan (Before)
-            <span class="font-normal text-sigap-text-muted">— Opsional</span>
+            @if ($isEdit)
+                <span class="font-normal text-sigap-text-muted">— Opsional (unggah baru jika ingin mengganti foto)</span>
+            @else
+                <span class="text-sigap-error" aria-hidden="true">*</span>
+            @endif
         </label>
 
         <input
@@ -105,6 +110,7 @@
             name="damage_photo"
             type="file"
             accept="image/*"
+            @required(! $isEdit)
             class="block w-full rounded-lg border bg-sigap-surface text-base text-sigap-text-muted file:me-4 file:border-0 file:border-e file:border-sigap-border file:bg-sigap-muted file:px-4 file:py-2.5 file:text-sm file:font-medium file:text-sigap-navy hover:file:bg-sigap-border/60 {{ $errors->has('damage_photo') ? 'border-sigap-error' : 'border-sigap-border-strong' }}"
         >
         <p class="mt-1.5 text-xs text-sigap-text-muted">

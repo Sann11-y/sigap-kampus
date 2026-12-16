@@ -52,7 +52,7 @@ class StoreFacilityReportRequest extends FormRequest
             ],
             'title' => ['required', 'string', 'min:5', 'max:200'],
             'description' => ['required', 'string', 'min:15', 'max:3000'],
-            'damage_photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'damage_photo' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 
@@ -72,6 +72,7 @@ class StoreFacilityReportRequest extends FormRequest
             'description.required' => 'Deskripsi kerusakan wajib diisi.',
             'description.min' => 'Deskripsi kerusakan minimal 15 karakter agar mudah diverifikasi.',
             'description.max' => 'Deskripsi kerusakan maksimal 3000 karakter.',
+            'damage_photo.required' => 'Foto kerusakan awal (Before) wajib diunggah.',
             'damage_photo.image' => 'Berkas foto kerusakan harus berupa gambar.',
             'damage_photo.mimes' => 'Format foto harus JPG, JPEG, PNG, atau WEBP.',
             'damage_photo.max' => 'Ukuran foto kerusakan maksimal 2 MB.',

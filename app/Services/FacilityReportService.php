@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\FacilityReport;
 use App\Models\ItemClaim;
 use App\Models\LostFoundItem;
+use App\Models\Notification;
 use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
@@ -146,7 +147,7 @@ class FacilityReportService
 
         try {
             return DB::transaction(function () use ($reporter, $data, $photoPath): FacilityReport {
-                return FacilityReport::query()->create([
+                $report = FacilityReport::query()->create([
                     'ticket_code' => $this->generateTicketCode(),
                     'reporter_id' => $reporter->id,
                     'location_id' => (int) $data['location_id'],
@@ -159,6 +160,25 @@ class FacilityReportService
                     'priority' => FacilityReport::PRIORITY_SEDANG,
                     'status' => FacilityReport::STATUS_MENUNGGU_VERIFIKASI,
                 ]);
+
+                $activeAdminIds = User::query()
+                    ->active()
+                    ->withRole(User::ROLE_ADMIN)
+                    ->pluck('id');
+
+                foreach ($activeAdminIds as $adminId) {
+                    Notification::query()->create([
+                        'user_id' => $adminId,
+                        'type' => Notification::TYPE_FASILITAS,
+                        'title' => 'Laporan Fasilitas Baru Masuk',
+                        'message' => "Laporan fasilitas baru {$report->ticket_code} ({$report->title}) dari {$reporter->name} menunggu verifikasi dan penugasan teknisi.",
+                        'reference_code' => $report->ticket_code,
+                        'target_url' => route('admin.fasilitas.show', $report, false),
+                        'is_read' => false,
+                    ]);
+                }
+
+                return $report;
             });
         } catch (\Throwable $exception) {
             if ($photoPath !== null && Storage::disk('public')->exists($photoPath)) {

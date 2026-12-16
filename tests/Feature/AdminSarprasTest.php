@@ -35,7 +35,12 @@ class AdminSarprasTest extends TestCase
         $response = $this->actingAs($admin)->get(route('admin.dashboard'));
 
         $response->assertOk();
-        $response->assertSee('v_rekap_statistik_sigap');
+        $response->assertSee('Dashboard Admin Sarpras');
+        $response->assertViewHas('stats', function (?object $stats): bool {
+            return $stats !== null
+                && (int) ($stats->total_laporan_fasilitas ?? 0) === 1
+                && (int) ($stats->laporan_darurat_aktif ?? 0) === 1;
+        });
         $response->assertSee(route('admin.fasilitas.index'));
         $response->assertSee(route('admin.locations.index'));
         $response->assertSee(route('admin.categories.index'));

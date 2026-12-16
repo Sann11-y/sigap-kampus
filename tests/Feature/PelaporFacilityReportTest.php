@@ -6,6 +6,7 @@ use App\Models\AuditLog;
 use App\Models\Category;
 use App\Models\FacilityReport;
 use App\Models\Location;
+use App\Models\Notification;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -131,6 +132,8 @@ class PelaporFacilityReportTest extends TestCase
         $pelapor = User::factory()->pelaporMahasiswa()->create();
         $otherUser = User::factory()->pelaporDosen()->create();
         $technician = User::factory()->petugas()->create();
+        $activeAdmin = User::factory()->admin()->create(['is_active' => true]);
+        $inactiveAdmin = User::factory()->admin()->inactive()->create();
         $location = Location::factory()->create();
         $category = Category::factory()->fasilitas()->create();
 
@@ -165,15 +168,49 @@ class PelaporFacilityReportTest extends TestCase
         $this->assertStringNotContainsString('original-malicious-name', $firstReport->damage_photo_path);
         Storage::disk('public')->assertExists($firstReport->damage_photo_path);
 
+        $this->assertDatabaseHas('notifications', [
+            'user_id' => $activeAdmin->id,
+            'type' => Notification::TYPE_FASILITAS,
+            'reference_code' => $firstReport->ticket_code,
+            'target_url' => route('admin.fasilitas.show', $firstReport, false),
+            'is_read' => false,
+        ]);
+        $this->assertDatabaseMissing('notifications', [
+            'user_id' => $inactiveAdmin->id,
+            'reference_code' => $firstReport->ticket_code,
+        ]);
+
         $this->actingAs($pelapor)->post(route('pelapor.fasilitas.store'), [
             'location_id' => $location->id,
             'category_id' => $category->id,
             'title' => 'Stop Kontak Meja Baris Belakang Lepas',
             'description' => 'Stop kontak dinding bagian belakang terlepas dan berpotensi membahayakan mahasiswa.',
+            'damage_photo' => UploadedFile::fake()->image('stop-kontak.jpg', 640, 480),
         ])->assertRedirect();
 
         $secondReport = FacilityReport::query()->latest('id')->first();
         $this->assertSame('FAC-'.now()->format('Ym').'-002', $secondReport->ticket_code);
+    }
+
+    public function test_store_report_requires_initial_damage_photo(): void
+    {
+        Storage::fake('public');
+
+        $pelapor = User::factory()->pelaporMahasiswa()->create();
+        $location = Location::factory()->create();
+        $category = Category::factory()->fasilitas()->create();
+
+        $response = $this->actingAs($pelapor)->post(route('pelapor.fasilitas.store'), [
+            'location_id' => $location->id,
+            'category_id' => $category->id,
+            'title' => 'Kipas Angin Ruang C201 Mati',
+            'description' => 'Kipas angin dinding tidak berputar saat sakelar dinyalakan sejak pagi.',
+        ]);
+
+        $response->assertSessionHasErrors([
+            'damage_photo' => 'Foto kerusakan awal (Before) wajib diunggah.',
+        ]);
+        $this->assertSame(0, FacilityReport::query()->count());
     }
 
     public function test_store_report_validates_photo_mime_size_active_location_and_facility_category(): void

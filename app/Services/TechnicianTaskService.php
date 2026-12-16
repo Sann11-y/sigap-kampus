@@ -212,7 +212,7 @@ class TechnicianTaskService
                         'title' => 'Bukti Perbaikan Menunggu Konfirmasi',
                         'message' => "Teknisi {$technician->name} telah mengunggah bukti perbaikan untuk tiket {$report->ticket_code} ({$report->title}).",
                         'reference_code' => $report->ticket_code,
-                        'target_url' => route('admin.dashboard', [], false),
+                        'target_url' => route('admin.fasilitas.show', $report, false),
                         'is_read' => false,
                     ]);
                 }

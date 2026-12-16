@@ -196,6 +196,7 @@ class PetugasTaskTest extends TestCase
             'user_id' => $activeAdmin->id,
             'type' => Notification::TYPE_FASILITAS,
             'reference_code' => 'FAC-202612-402',
+            'target_url' => route('admin.fasilitas.show', $report, false),
         ]);
         $this->assertDatabaseMissing('notifications', [
             'user_id' => $inactiveAdmin->id,
