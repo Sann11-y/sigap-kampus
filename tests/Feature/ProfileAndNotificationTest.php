@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\AuditLog;
 use App\Models\Notification;
 use App\Models\User;
+use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Crypt;
@@ -19,7 +20,8 @@ class ProfileAndNotificationTest extends TestCase
 
     public function test_profile_updates_encrypted_phone_and_avatar_while_keeping_identity_fields_read_only(): void
     {
-        Storage::fake('public');
+        /** @var FilesystemAdapter $disk */
+        $disk = Storage::fake('public');
 
         $user = User::factory()->pelaporMahasiswa()->create([
             'name' => 'Aisyah Putri',
@@ -48,7 +50,7 @@ class ProfileAndNotificationTest extends TestCase
         $this->assertNotSame('085712345678', $rawRow->phone_number);
         $this->assertSame('085712345678', Crypt::decryptString($rawRow->phone_number));
         $this->assertNotNull($freshUser->avatar_path);
-        Storage::disk('public')->assertExists($freshUser->avatar_path);
+        $disk->assertExists($freshUser->avatar_path);
 
         $this->assertSame('Aisyah Putri', $freshUser->name);
         $this->assertSame('220101001', $freshUser->identity_number);

@@ -124,7 +124,7 @@
             <p class="mb-1.5 text-xs font-medium text-sigap-text-muted" id="damage-photo-preview-label">
                 {{ $report?->damage_photo_path ? 'Foto kerusakan saat ini:' : 'Pratinjau foto kerusakan:' }}
             </p>
-            <div class="aspect-[16/10] overflow-hidden rounded-lg border border-sigap-border bg-sigap-muted">
+            <div class="aspect-16/10 overflow-hidden rounded-lg border border-sigap-border bg-sigap-muted">
                 <img
                     id="damage-photo-preview-img"
                     src="{{ $report?->damage_photo_path ? asset('storage/'.$report->damage_photo_path) : '' }}"

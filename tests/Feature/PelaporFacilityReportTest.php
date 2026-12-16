@@ -8,6 +8,7 @@ use App\Models\FacilityReport;
 use App\Models\Location;
 use App\Models\Notification;
 use App\Models\User;
+use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -127,7 +128,8 @@ class PelaporFacilityReportTest extends TestCase
 
     public function test_pelapor_can_create_report_with_randomized_photo_unique_ticket_code_and_ignores_priority_injection(): void
     {
-        Storage::fake('public');
+        /** @var FilesystemAdapter $disk */
+        $disk = Storage::fake('public');
 
         $pelapor = User::factory()->pelaporMahasiswa()->create();
         $otherUser = User::factory()->pelaporDosen()->create();
@@ -166,7 +168,7 @@ class PelaporFacilityReportTest extends TestCase
         $this->assertNotNull($firstReport->damage_photo_path);
         $this->assertStringStartsWith('facility-reports/damage/', $firstReport->damage_photo_path);
         $this->assertStringNotContainsString('original-malicious-name', $firstReport->damage_photo_path);
-        Storage::disk('public')->assertExists($firstReport->damage_photo_path);
+        $disk->assertExists($firstReport->damage_photo_path);
 
         $this->assertDatabaseHas('notifications', [
             'user_id' => $activeAdmin->id,
@@ -255,7 +257,8 @@ class PelaporFacilityReportTest extends TestCase
 
     public function test_pelapor_can_edit_own_report_when_status_is_menunggu_verifikasi(): void
     {
-        Storage::fake('public');
+        /** @var FilesystemAdapter $disk */
+        $disk = Storage::fake('public');
 
         $pelapor = User::factory()->pelaporMahasiswa()->create();
         $location1 = Location::factory()->create();
@@ -299,8 +302,8 @@ class PelaporFacilityReportTest extends TestCase
         $this->assertSame(FacilityReport::PRIORITY_SEDANG, $fresh->priority);
         $this->assertSame(FacilityReport::STATUS_MENUNGGU_VERIFIKASI, $fresh->status);
         $this->assertNotSame($oldPhoto, $fresh->damage_photo_path);
-        Storage::disk('public')->assertMissing($oldPhoto);
-        Storage::disk('public')->assertExists($fresh->damage_photo_path);
+        $disk->assertMissing($oldPhoto);
+        $disk->assertExists($fresh->damage_photo_path);
     }
 
     public function test_pelapor_cannot_edit_own_report_after_verification_and_logs_access_denied(): void

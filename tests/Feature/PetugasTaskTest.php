@@ -8,6 +8,7 @@ use App\Models\FacilityReport;
 use App\Models\Location;
 use App\Models\Notification;
 use App\Models\User;
+use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -147,7 +148,8 @@ class PetugasTaskTest extends TestCase
 
     public function test_petugas_can_complete_in_progress_task_with_randomized_after_photo_and_notifies_reporter_and_active_admins(): void
     {
-        Storage::fake('public');
+        /** @var FilesystemAdapter $disk */
+        $disk = Storage::fake('public');
 
         $reporter = User::factory()->pelaporDosen()->create();
         $petugas = User::factory()->petugas()->create(['name' => 'Rizky Pratama']);
@@ -185,7 +187,7 @@ class PetugasTaskTest extends TestCase
         $this->assertNotNull($fresh->repair_proof_path);
         $this->assertStringStartsWith('facility-reports/repair/', $fresh->repair_proof_path);
         $this->assertStringNotContainsString('nama-asli-rahasia', $fresh->repair_proof_path);
-        Storage::disk('public')->assertExists($fresh->repair_proof_path);
+        $disk->assertExists($fresh->repair_proof_path);
 
         $this->assertDatabaseHas('notifications', [
             'user_id' => $reporter->id,

@@ -9,6 +9,7 @@ use App\Models\Location;
 use App\Models\LostFoundItem;
 use App\Models\Notification;
 use App\Models\User;
+use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Crypt;
@@ -67,7 +68,8 @@ class LostFoundAndClaimTest extends TestCase
 
     public function test_conditional_storage_location_is_required_only_for_found_and_cleared_for_lost(): void
     {
-        Storage::fake('public');
+        /** @var FilesystemAdapter $disk */
+        $disk = Storage::fake('public');
 
         $pelapor = User::factory()->pelaporMahasiswa()->create();
         $location = Location::factory()->create();
@@ -120,7 +122,7 @@ class LostFoundAndClaimTest extends TestCase
         $this->assertSame('Pos Sarpras Gedung A', $foundItem->storage_location);
         $this->assertNotNull($foundItem->item_photo_path);
         $this->assertStringNotContainsString('nama-asli-barang', $foundItem->item_photo_path);
-        Storage::disk('public')->assertExists($foundItem->item_photo_path);
+        $disk->assertExists($foundItem->item_photo_path);
 
         // Lost item -> storage_location optional and always normalized to null
         $this->actingAs($pelapor)
@@ -215,7 +217,8 @@ class LostFoundAndClaimTest extends TestCase
 
     public function test_pelapor_claim_encrypts_secret_proof_prevents_flash_leak_and_blocks_duplicate_or_unclaimable(): void
     {
-        Storage::fake('public');
+        /** @var FilesystemAdapter $disk */
+        $disk = Storage::fake('public');
 
         $admin = User::factory()->admin()->create(['is_active' => true]);
         $claimant = User::factory()->pelaporMahasiswa()->create();
@@ -246,7 +249,7 @@ class LostFoundAndClaimTest extends TestCase
         $this->assertArrayNotHasKey('secret_proof_description', $claim->toArray());
         $this->assertSame(LostFoundItem::STATUS_PROSES_KLAIM, $foundItem->fresh()->status);
         $this->assertNotNull($claim->ownership_proof_photo);
-        Storage::disk('public')->assertExists($claim->ownership_proof_photo);
+        $disk->assertExists($claim->ownership_proof_photo);
 
         // Admin notified without leaking secret proof
         $adminNotif = Notification::query()->where('user_id', $admin->id)->first();
