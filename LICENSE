@@ -1,0 +1,61 @@
+ALL RIGHTS RESERVED — PORTFOLIO & EVALUATION LICENSE
+
+Copyright (c) 2026 Said Hasan Nasrallah (@Sann11-y)
+Repository: https://github.com/Sann11-y/sigap-kampus
+Project: SIGAP Kampus — Campus Facility Issue Reporting & Lost-and-Found Management System
+
+Academic Origin Notice:
+This software was initially developed as a Web Programming II academic project by
+Group 2, Information Systems Program, Faculty of Engineering and Informatics,
+Universitas Bina Sarana Informatika (UBSI), with Said Hasan Nasrallah serving as
+Lead Developer & System Architect.
+
+--------------------------------------------------------------------------------
+1. PERMITTED USE (EVALUATION & INSPECTION ONLY)
+--------------------------------------------------------------------------------
+Permission is hereby granted, solely for non-commercial evaluation, technical
+recruitment review, code inspection, and private educational study, to:
+  (a) View and read the source code, documentation, and architecture in this
+      repository; and
+  (b) Clone, install, and execute this software on a private local machine for
+      demonstration, testing, or technical evaluation purposes.
+
+--------------------------------------------------------------------------------
+2. PROHIBITED USE
+--------------------------------------------------------------------------------
+Except as expressly permitted in Section 1, ALL RIGHTS ARE RESERVED. Without
+prior explicit written permission from the copyright holder (Said Hasan Nasrallah),
+you MAY NOT:
+  (a) Copy, reproduce, modify, merge, or adapt any part of this codebase for
+      public redistribution, republication, or hosting as another repository;
+  (b) Submit this project, its codebase, or any derivative work as academic
+      coursework, a final project, a thesis, or a personal/group portfolio under
+      another individual's or team's name;
+  (c) Deploy, host, sell, sublicense, or use this software in whole or in part
+      for commercial, freelance, or institutional production environments; or
+  (d) Remove, obscure, or alter any copyright notice, authorship attribution,
+      or this LICENSE file.
+
+--------------------------------------------------------------------------------
+3. THIRD-PARTY DEPENDENCIES
+--------------------------------------------------------------------------------
+Third-party open-source packages and libraries installed via Composer or npm
+(including Laravel, Tailwind CSS, Preline UI, Vite, and PHPUnit) remain the
+property of their respective authors and are governed by their own respective
+open-source licenses.
+
+--------------------------------------------------------------------------------
+4. DISCLAIMER OF WARRANTY
+--------------------------------------------------------------------------------
+THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+--------------------------------------------------------------------------------
+5. PERMISSIONS & INQUIRIES
+--------------------------------------------------------------------------------
+For licensing inquiries, collaboration requests, or written permission, please
+contact the author via GitHub: https://github.com/Sann11-y

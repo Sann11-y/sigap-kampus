@@ -26,3 +26,28 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 /study-guide/
+
+# IDE helper & static analysis artifacts
+_ide_helper_models.php
+.phpstorm.meta.php
+
+# Internal AI assistant config, guidelines, specs, & study notes
+/.agents/
+/.claude/
+/.ai/
+/.mcp.json
+/AGENTS.md
+/CLAUDE.md
+/boost.json
+/PRD.md
+/DESIGN.md
+/TASK.md
+/sigap_full_codebase.txt
+
+# Local documents, archives, & raw SQL dumps (keep *.example.sql templates)
+*.docx
+*.pdf
+*.zip
+*.sql
+!database/sql/*.example.sql
+
