@@ -30,14 +30,14 @@
                     Satu Pintu Masuk Layanan Operasional Kampus
                 </h1>
                 <p class="mt-3 max-w-md text-sm leading-relaxed text-slate-300">
-                    Akses terpadu bagi Pelapor (Mahasiswa &amp; Dosen), Petugas Sarpras, Admin Sarpras, dan Superadmin dengan pemisahan peran otomatis.
+                    Laporkan kendala fasilitas kampus, pantau progres perbaikannya, dan telusuri informasi barang hilang atau temuan dalam satu portal.
                 </p>
 
             
             </div>
 
             <p class="text-xs text-slate-400">
-                &copy; {{ now()->year }} SIGAP Kampus — Keamanan Basis Data Berlapis
+                &copy; {{ now()->year }} SIGAP Kampus
             </p>
         </aside>
 

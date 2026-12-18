@@ -46,13 +46,7 @@
                             <h2 class="font-display text-base font-bold text-sigap-navy">
                                 Bukti Rahasia Kepemilikan (Terdekripsi)
                             </h2>
-                            <p class="mt-0.5 text-xs text-sigap-text-muted">
-                                Didekripsi di memori server menggunakan AES-256-CBC khusus untuk otoritas Admin Sarpras. Dilarang menyebarluaskan.
-                            </p>
                         </div>
-                        <span class="inline-flex items-center rounded-full bg-sigap-info-soft px-2.5 py-1 font-mono text-[11px] font-semibold text-sigap-on-info-soft">
-                            AES-256-CBC
-                        </span>
                     </div>
 
                     <div class="mt-4 rounded-lg border border-sigap-border bg-sigap-bg p-4">

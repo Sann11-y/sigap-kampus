@@ -55,7 +55,7 @@
                         class="h-8 w-auto"
                     >
                     <p class="max-w-md text-sm text-slate-400">
-                        Sistem Informasi Gangguan Fasilitas, Aduan, dan Penemuan Barang perguruan tinggi dengan keamanan basis data berlapis.
+                        Sistem Informasi Gangguan Fasilitas, Aduan, dan Penemuan Barang perguruan tinggi 
                     </p>
                 </div>
                 <div class="flex flex-col gap-1 text-sm text-slate-400 md:text-end">
