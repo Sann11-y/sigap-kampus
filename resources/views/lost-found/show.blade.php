@@ -160,6 +160,13 @@
                                 Untuk memverifikasi klaim masuk, buka menu <a href="{{ route('admin.claims.index') }}" class="font-semibold text-sigap-primary hover:underline">Verifikasi Klaim</a>.
                             @endif
                         </div>
+                    @elseif ($isItemReporter)
+                        <div class="mt-4 rounded-lg border border-sigap-border bg-sigap-muted p-4 text-sm text-sigap-text-muted">
+                            <p class="font-semibold text-sigap-navy">Anda Pelapor Barang Temuan Ini</p>
+                            <p class="mt-1 text-xs leading-relaxed">
+                                Pengajuan klaim kepemilikan hanya dapat dilakukan oleh sivitas akademika lain yang merupakan pemilik barang.
+                            </p>
+                        </div>
                     @elseif ($hasPendingClaim)
                         <div class="mt-4 rounded-lg border border-sigap-warning/30 bg-sigap-warning-soft p-4 text-sm text-sigap-on-warning-soft">
                             <p class="font-semibold">Klaim Anda Sedang Menunggu Verifikasi</p>

@@ -27,11 +27,16 @@ class StoreItemClaimRequest extends FormRequest
         $item = $this->route('item');
 
         $reason = 'item_claim_create_forbidden';
+        $message = 'Klaim hanya dapat diajukan oleh Pelapor pada barang temuan yang masih tersedia untuk diklaim.';
+
         if ($item instanceof LostFoundItem && $user !== null) {
             if (! $user->isPelapor()) {
                 $reason = 'item_claim_role_forbidden: '.$user->role;
             } elseif (! $item->isClaimable()) {
                 $reason = 'item_not_claimable: '.$item->type.'/'.$item->status;
+            } elseif ($item->reporter_id === $user->id) {
+                $reason = 'item_claim_own_item_forbidden';
+                $message = 'Anda tidak dapat mengajukan klaim atas barang temuan yang Anda laporkan sendiri.';
             }
         }
 
@@ -43,7 +48,7 @@ class StoreItemClaimRequest extends FormRequest
             $item instanceof LostFoundItem ? $item->id : null,
         );
 
-        abort(403, 'Klaim hanya dapat diajukan oleh Pelapor pada barang temuan yang masih tersedia untuk diklaim.');
+        abort(403, $message);
     }
 
     /**

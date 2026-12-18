@@ -10,7 +10,9 @@ class ItemClaimPolicy
 {
     public function create(User $user, LostFoundItem $item): bool
     {
-        return $user->isPelapor() && $item->isClaimable();
+        return $user->isPelapor()
+            && $item->isClaimable()
+            && $item->reporter_id !== $user->id;
     }
 
     public function viewOwn(User $user, ItemClaim $itemClaim): bool

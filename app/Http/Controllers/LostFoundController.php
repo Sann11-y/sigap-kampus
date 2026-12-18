@@ -59,6 +59,7 @@ class LostFoundController extends Controller
 
         $user = $request->user();
         $hasPendingClaim = false;
+        $isItemReporter = false;
         $canEditAsReporter = false;
 
         if ($user !== null && $user->isPelapor()) {
@@ -68,16 +69,18 @@ class LostFoundController extends Controller
                 ->withStatus(ItemClaim::STATUS_MENUNGGU_VERIFIKASI)
                 ->exists();
 
-            $canEditAsReporter = $publicItem->isEditableByReporter()
-                && LostFoundItem::query()
-                    ->whereKey($publicItem->id)
-                    ->where('reporter_id', $user->id)
-                    ->exists();
+            $isItemReporter = LostFoundItem::query()
+                ->whereKey($publicItem->id)
+                ->where('reporter_id', $user->id)
+                ->exists();
+
+            $canEditAsReporter = $publicItem->isEditableByReporter() && $isItemReporter;
         }
 
         return view('lost-found.show', [
             'item' => $publicItem,
             'hasPendingClaim' => $hasPendingClaim,
+            'isItemReporter' => $isItemReporter,
             'canEditAsReporter' => $canEditAsReporter,
         ]);
     }

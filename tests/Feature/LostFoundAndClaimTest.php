@@ -286,6 +286,38 @@ class LostFoundAndClaimTest extends TestCase
         ]);
     }
 
+    public function test_pelapor_cannot_claim_own_reported_found_item_and_records_access_denied(): void
+    {
+        $finder = User::factory()->pelaporMahasiswa()->create();
+        $foundItem = LostFoundItem::factory()
+            ->found('Pos Sarpras Gedung A')
+            ->for($finder, 'reporter')
+            ->create();
+
+        // Detail page hides claim form for the finder themselves
+        $this->actingAs($finder)
+            ->get(route('lost-found.show', $foundItem))
+            ->assertOk()
+            ->assertSee('Anda Pelapor Barang Temuan Ini')
+            ->assertDontSee('Kirim Klaim Terenkripsi');
+
+        // Direct POST claim submission is rejected with 403 and logged
+        $this->actingAs($finder)
+            ->post(route('pelapor.claims.store', $foundItem), [
+                'secret_proof_description' => 'Mencoba mengklaim barang temuan yang saya laporkan sendiri.',
+            ])
+            ->assertForbidden();
+
+        $this->assertDatabaseCount('item_claims', 0);
+        $this->assertDatabaseHas('audit_logs', [
+            'source' => AuditLog::SOURCE_LARAVEL_APP,
+            'action' => AuditLog::ACTION_ACCESS_DENIED,
+            'user_id' => $finder->id,
+            'table_name' => 'lost_found_items',
+            'record_id' => $foundItem->id,
+        ]);
+    }
+
     public function test_admin_can_decrypt_and_approve_claim_updating_item_to_sudah_dikembalikan_and_notifying_claimants(): void
     {
         $admin = User::factory()->admin()->create();
