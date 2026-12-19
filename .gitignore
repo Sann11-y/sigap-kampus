@@ -51,3 +51,7 @@ _ide_helper_models.php
 *.sql
 !database/sql/*.example.sql
 
+
+.agent/workflows/bedah-file.md
+study-notes/
+
