@@ -71,11 +71,11 @@ SIGAP Kampus uses a **Unified Login (`/login`)** supporting either **Email** or 
 
 | Layer | Technology |
 | :--- | :--- |
-| **Backend** | PHP `8.3+` (developed on `8.5`), Laravel `13` |
-| **Database** | MySQL `8.0+` / `9.x` (InnoDB, 8 Normalized 3NF Tables, 1 `SQL SECURITY DEFINER` View, 4 Triggers) |
+| **Backend** | PHP `8.3+` *(built & tested on `8.5.13`)*, Laravel `13` |
+| **Database** | MySQL `8.0+` / `9.x` *(tested on `9.7.1`, InnoDB, 8 Normalized 3NF Tables, 1 `SQL SECURITY DEFINER` View, 4 Triggers)* |
 | **Frontend** | Laravel Blade SSR, Tailwind CSS `v4`, Preline UI Free `v5.1`, Vite `8` |
 | **Testing** | PHPUnit `12` (`90` tests / `731` assertions using isolated SQLite `:memory:`) |
-| **Code Quality** | Laravel Pint (PSR-12 / Laravel preset) |
+| **Local Dev & Quality** | Laravel Herd, DBngin, Laravel Pint (PSR-12 / Laravel preset) |
 
 ---
 
