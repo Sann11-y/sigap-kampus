@@ -4,6 +4,7 @@ namespace App\Http\Requests\Profile;
 
 use Illuminate\Foundation\Http\FormRequest;
 
+/** Validasi pembaruan nomor telepon terenkripsi & unggah avatar profil mandiri. */
 class UpdateProfileRequest extends FormRequest
 {
     public function authorize(): bool
@@ -12,8 +13,6 @@ class UpdateProfileRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
-     *
      * @return array<string, array<int, string>>
      */
     public function rules(): array

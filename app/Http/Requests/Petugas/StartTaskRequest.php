@@ -7,6 +7,7 @@ use App\Services\SecurityAuditService;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Gate;
 
+/** Otorisasi aksi "Mulai Kerjakan" khusus teknisi tertugaskan saat status Ditugaskan. */
 class StartTaskRequest extends FormRequest
 {
     public function authorize(): bool
@@ -43,8 +44,6 @@ class StartTaskRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
-     *
      * @return array<string, array<int, mixed>>
      */
     public function rules(): array

@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
+/** Layanan pengajuan & verifikasi klaim barang (enkripsi bukti rahasia AES-256 via Model Cast). */
 class ItemClaimService
 {
     /**
@@ -24,7 +25,7 @@ class ItemClaimService
     ];
 
     /**
-     * Paginate claims submitted by a specific reporter (Anti-IDOR scoped).
+     * Paginasi klaim milik pelapor tertentu (cakupan Anti-IDOR).
      *
      * @param  array{status?: string}  $filters
      * @return LengthAwarePaginator<int, ItemClaim>
@@ -50,7 +51,7 @@ class ItemClaimService
     }
 
     /**
-     * Paginate claim queue for Admin Sarpras (omits secret_proof_description from list query).
+     * Paginasi antrean klaim Admin; sengaja tidak memilih secret_proof_description di tampilan daftar.
      *
      * @param  array{status?: string}  $filters
      * @return LengthAwarePaginator<int, ItemClaim>
@@ -88,7 +89,7 @@ class ItemClaimService
     }
 
     /**
-     * Build claim queue summary metrics for Admin Sarpras.
+     * Hitung ringkasan status antrean klaim untuk Admin Sarpras.
      *
      * @return array{pending: int, approved: int, rejected: int, total: int}
      */
@@ -111,9 +112,7 @@ class ItemClaimService
         ];
     }
 
-    /**
-     * Submit an ownership claim with AES-256-CBC encrypted secret proof via Eloquent cast.
-     */
+    /** Simpan pengajuan klaim baru dengan bukti rahasia terenkripsi & kabari Admin aktif. */
     public function submitClaim(
         User $claimant,
         LostFoundItem $item,
@@ -165,6 +164,7 @@ class ItemClaimService
                 return $claim->refresh();
             });
         } catch (\Throwable $exception) {
+            // Hapus foto bukti jika transaksi DB gagal agar tidak meninggalkan file yatim.
             if ($photoPath !== null && Storage::disk('public')->exists($photoPath)) {
                 Storage::disk('public')->delete($photoPath);
             }
@@ -173,10 +173,7 @@ class ItemClaimService
         }
     }
 
-    /**
-     * Verify a pending claim as Admin Sarpras (disetujui -> sudah_dikembalikan + handed_over_at,
-     * or ditolak + mandatory note) and notify affected claimants without ever logging secret proof.
-     */
+    /** Putuskan klaim (setujui otomatis tolak klaim saingan & tutup status barang) tanpa pernah mencatat bukti rahasia. */
     public function verifyClaim(
         User $admin,
         ItemClaim $claim,
@@ -273,9 +270,7 @@ class ItemClaimService
         });
     }
 
-    /**
-     * Store optional ownership proof photo with a randomized UUID filename.
-     */
+    /** Simpan foto bukti kepemilikan opsional ke disk public dengan nama UUID acak. */
     public function storeOwnershipProofPhoto(UploadedFile $photo): string
     {
         $extension = strtolower($photo->extension() ?: 'jpg');

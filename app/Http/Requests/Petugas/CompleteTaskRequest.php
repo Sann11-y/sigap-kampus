@@ -7,6 +7,7 @@ use App\Services\SecurityAuditService;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Gate;
 
+/** Validasi penyelesaian tugas teknisi: foto bukti After (maks 2 MB) & catatan wajib diisi. */
 class CompleteTaskRequest extends FormRequest
 {
     public function authorize(): bool
@@ -43,8 +44,6 @@ class CompleteTaskRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
-     *
      * @return array<string, array<int, mixed>>
      */
     public function rules(): array

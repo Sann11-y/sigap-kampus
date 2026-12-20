@@ -16,14 +16,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'room_name',
     'is_active',
 ])]
+/** Master lokasi gedung, lantai, & ruangan (nonaktif lewat is_active). */
 class Location extends Model
 {
     /** @use HasFactory<LocationFactory> */
     use HasFactory;
 
     /**
-     * Get the attributes that should be cast.
-     *
      * @return array<string, string>
      */
     protected function casts(): array
@@ -34,7 +33,7 @@ class Location extends Model
     }
 
     /**
-     * Facility reports associated with this location.
+     * Laporan fasilitas yang merujuk ke lokasi ini.
      *
      * @return HasMany<FacilityReport, $this>
      */
@@ -44,7 +43,7 @@ class Location extends Model
     }
 
     /**
-     * Lost and found items associated with this location.
+     * Barang Lost & Found yang merujuk ke lokasi ini.
      *
      * @return HasMany<LostFoundItem, $this>
      */
@@ -54,7 +53,7 @@ class Location extends Model
     }
 
     /**
-     * Scope query to active locations only.
+     * Filter hanya lokasi aktif.
      *
      * @param  Builder<self>  $query
      * @return Builder<self>

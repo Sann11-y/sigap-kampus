@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Models\LostFoundItem;
 use App\Models\User;
 
+/** Pelapor hanya boleh mengedit postingannya sendiri selama masih bisa disunting; Admin bebas koreksi. */
 class LostFoundItemPolicy
 {
     public function create(User $user): bool
@@ -25,6 +26,7 @@ class LostFoundItemPolicy
 
     public function delete(User $user, LostFoundItem $lostFoundItem): bool
     {
+        // Zero-DELETE: postingan barang tidak dihapus fisik.
         return false;
     }
 }

@@ -8,6 +8,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rules\Password;
 
+/** Validasi reset kata sandi pengguna oleh Superadmin. */
 class ResetUserPasswordRequest extends FormRequest
 {
     public function authorize(): bool

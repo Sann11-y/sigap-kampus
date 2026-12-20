@@ -8,6 +8,7 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 
+/** Layanan pembacaan audit log, deteksi 3 anomali otomatis, dan penyusunan JSON diff. */
 class AuditLogService
 {
     public const BRUTE_FORCE_THRESHOLD = 5;
@@ -15,7 +16,7 @@ class AuditLogService
     public const ACCESS_DENIED_SPIKE_THRESHOLD = 5;
 
     /**
-     * Allowed audit log sources for URL filtering.
+     * Sumber log yang diizinkan untuk filter URL.
      *
      * @var array<int, string>
      */
@@ -25,7 +26,7 @@ class AuditLogService
     ];
 
     /**
-     * Sensitive fields that must never be displayed unredacted in JSON Diff Viewer.
+     * Kunci sensitif yang selalu disensor ([REDACTED]) di JSON Diff Viewer.
      *
      * @var array<int, string>
      */
@@ -37,7 +38,7 @@ class AuditLogService
     ];
 
     /**
-     * Compute all 3 automatic security anomaly detections and headline audit metrics.
+     * Hitung 3 indikator anomali otomatis (brute-force, lonjakan 403, trigger non-sigap_app).
      *
      * @return array{
      *     total_logs: int,
@@ -122,7 +123,7 @@ class AuditLogService
     }
 
     /**
-     * Paginate read-only audit logs with safe parameterized filters.
+     * Paginasi audit log read-only dengan filter tanggal & pencarian berparameter.
      *
      * @param  array{source?: string, action?: string, date_from?: string, date_to?: string, q?: string}  $filters
      * @return LengthAwarePaginator<int, AuditLog>
@@ -154,6 +155,7 @@ class AuditLogService
 
         $search = trim((string) ($filters['q'] ?? ''));
         if ($search !== '') {
+            // Escape wildcard agar pencarian '%' atau '_' tidak memicu pola LIKE tak terduga.
             $likePattern = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $search).'%';
 
             $query->where(function (Builder $subQuery) use ($likePattern): void {
@@ -173,7 +175,7 @@ class AuditLogService
     }
 
     /**
-     * List distinct recorded audit actions for the filter dropdown.
+     * Daftar aksi audit unik untuk dropdown filter.
      *
      * @return array<int, string>
      */
@@ -190,8 +192,7 @@ class AuditLogService
     }
 
     /**
-     * Build a structured diff payload for the JSON Diff Viewer modal & detail page,
-     * defensively redacting sensitive keys if any ever exist.
+     * Susun payload perbandingan old_values vs new_values dengan penyensoran defensif field sensitif.
      *
      * @return array{
      *     id: int,
@@ -272,7 +273,7 @@ class AuditLogService
     }
 
     /**
-     * Recursively redact sensitive keys from JSON snapshots.
+     * Sensor rekursif field rahasia pada snapshot JSON.
      *
      * @param  array<string, mixed>|null  $values
      * @return array<string, mixed>|null

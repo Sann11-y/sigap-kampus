@@ -22,6 +22,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'ip_address',
     'created_at',
 ])]
+/** Catatan jejak audit keamanan (append-only; tanpa kolom updated_at). */
 class AuditLog extends Model
 {
     /** @use HasFactory<AuditLogFactory> */
@@ -38,8 +39,6 @@ class AuditLog extends Model
     public const ACTION_ACCESS_DENIED = 'ACCESS_DENIED';
 
     /**
-     * Get the attributes that should be cast.
-     *
      * @return array<string, string>
      */
     protected function casts(): array
@@ -52,7 +51,7 @@ class AuditLog extends Model
     }
 
     /**
-     * Application user associated with this audit log, if known.
+     * Akun aplikasi yang terkait dengan entri log ini (bila ada).
      *
      * @return BelongsTo<User, $this>
      */
@@ -62,7 +61,7 @@ class AuditLog extends Model
     }
 
     /**
-     * Scope query to a specific audit log source.
+     * Filter log berdasarkan sumber pencatatan (LARAVEL_APP atau MYSQL_TRIGGER).
      *
      * @param  Builder<self>  $query
      * @return Builder<self>
@@ -74,7 +73,7 @@ class AuditLog extends Model
     }
 
     /**
-     * Scope query to MySQL trigger events executed outside sigap_app@localhost.
+     * Deteksi perubahan langsung DB di luar akun aplikasi resmi sigap_app@localhost.
      *
      * @param  Builder<self>  $query
      * @return Builder<self>

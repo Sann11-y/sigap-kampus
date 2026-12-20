@@ -24,6 +24,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Hidden([
     'secret_proof_description',
 ])]
+/** Pengajuan klaim kepemilikan barang; secret_proof_description dienkripsi AES-256 & disembunyikan. */
 class ItemClaim extends Model
 {
     /** @use HasFactory<ItemClaimFactory> */
@@ -36,20 +37,19 @@ class ItemClaim extends Model
     public const STATUS_DITOLAK = 'ditolak';
 
     /**
-     * Get the attributes that should be cast.
-     *
      * @return array<string, string>
      */
     protected function casts(): array
     {
         return [
+            // Enkripsi AES-256-CBC di sisi PHP agar kunci APP_KEY tidak pernah masuk query log MySQL.
             'secret_proof_description' => 'encrypted',
             'handed_over_at' => 'datetime',
         ];
     }
 
     /**
-     * Lost and found item being claimed.
+     * Barang Lost & Found yang sedang diklaim.
      *
      * @return BelongsTo<LostFoundItem, $this>
      */
@@ -59,7 +59,7 @@ class ItemClaim extends Model
     }
 
     /**
-     * User submitting the ownership claim.
+     * Pengguna yang mengajukan klaim kepemilikan.
      *
      * @return BelongsTo<User, $this>
      */
@@ -69,7 +69,7 @@ class ItemClaim extends Model
     }
 
     /**
-     * Admin who verified this ownership claim.
+     * Admin Sarpras yang memverifikasi klaim ini.
      *
      * @return BelongsTo<User, $this>
      */
@@ -79,7 +79,7 @@ class ItemClaim extends Model
     }
 
     /**
-     * Scope query to a specific claim verification status.
+     * Filter klaim berdasarkan status verifikasi.
      *
      * @param  Builder<self>  $query
      * @return Builder<self>
@@ -91,7 +91,7 @@ class ItemClaim extends Model
     }
 
     /**
-     * Scope query to claims submitted by a given user.
+     * Filter klaim milik pengguna tertentu.
      *
      * @param  Builder<self>  $query
      * @return Builder<self>

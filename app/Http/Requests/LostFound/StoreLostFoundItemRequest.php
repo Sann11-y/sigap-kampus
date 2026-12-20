@@ -9,6 +9,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
+/** Validasi posting barang Lost & Found; storage_location wajib hanya untuk barang temuan. */
 class StoreLostFoundItemRequest extends FormRequest
 {
     public function authorize(): bool
@@ -31,8 +32,6 @@ class StoreLostFoundItemRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
-     *
      * @return array<string, array<int, mixed>>
      */
     public function rules(): array
@@ -54,6 +53,7 @@ class StoreLostFoundItemRequest extends FormRequest
             'item_name' => ['required', 'string', 'min:3', 'max:150'],
             'public_description' => ['required', 'string', 'min:10', 'max:2000'],
             'incident_date' => ['required', 'date', 'before_or_equal:today'],
+            // Lokasi penyimpanan wajib hanya jika barang berjenis temuan (found).
             'storage_location' => [
                 Rule::when(
                     $this->input('type') === LostFoundItem::TYPE_FOUND,

@@ -5,6 +5,7 @@ namespace App\Http\Requests\Profile;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules\Password;
 
+/** Validasi ganti kata sandi mandiri (wajib cocokkan current_password). */
 class UpdatePasswordRequest extends FormRequest
 {
     public function authorize(): bool
@@ -13,8 +14,6 @@ class UpdatePasswordRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
-     *
      * @return array<string, array<int, mixed>>
      */
     public function rules(): array

@@ -24,6 +24,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'item_photo_path',
     'status',
 ])]
+/** Data barang hilang dan temuan beserta aturan klaim & status pengembalian. */
 class LostFoundItem extends Model
 {
     /** @use HasFactory<LostFoundItemFactory> */
@@ -42,8 +43,6 @@ class LostFoundItem extends Model
     public const STATUS_SUDAH_DIKEMBALIKAN = 'sudah_dikembalikan';
 
     /**
-     * Get the attributes that should be cast.
-     *
      * @return array<string, string>
      */
     protected function casts(): array
@@ -54,7 +53,7 @@ class LostFoundItem extends Model
     }
 
     /**
-     * User who reported this lost or found item.
+     * Pengguna pemosting barang (jangan diekspos ke kueri katalog publik).
      *
      * @return BelongsTo<User, $this>
      */
@@ -64,7 +63,7 @@ class LostFoundItem extends Model
     }
 
     /**
-     * Location where the item was lost or found.
+     * Lokasi tempat barang hilang atau ditemukan.
      *
      * @return BelongsTo<Location, $this>
      */
@@ -74,7 +73,7 @@ class LostFoundItem extends Model
     }
 
     /**
-     * Item category.
+     * Kategori barang.
      *
      * @return BelongsTo<Category, $this>
      */
@@ -84,7 +83,7 @@ class LostFoundItem extends Model
     }
 
     /**
-     * Ownership claims submitted for this item.
+     * Daftar pengajuan klaim untuk barang ini.
      *
      * @return HasMany<ItemClaim, $this>
      */
@@ -94,7 +93,7 @@ class LostFoundItem extends Model
     }
 
     /**
-     * Scope query to a specific item type (lost or found).
+     * Filter berdasarkan tipe barang (lost atau found).
      *
      * @param  Builder<self>  $query
      * @return Builder<self>
@@ -106,7 +105,7 @@ class LostFoundItem extends Model
     }
 
     /**
-     * Scope query to a specific item status.
+     * Filter berdasarkan status barang.
      *
      * @param  Builder<self>  $query
      * @return Builder<self>

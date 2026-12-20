@@ -16,6 +16,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
+/** Pengelolaan postingan barang hilang/temuan milik Pelapor (tanpa ubah status akhir admin). */
 class LostFoundController extends Controller
 {
     public function __construct(
@@ -138,6 +139,7 @@ class LostFoundController extends Controller
                 'storage_location',
             ]),
             $request->file('item_photo'),
+            // Pelapor dilarang memanipulasi status verifikasi/pengembalian barang.
             allowStatusUpdate: false,
         );
 
@@ -147,6 +149,8 @@ class LostFoundController extends Controller
     }
 
     /**
+     * Daftar lokasi aktif untuk dropdown formulir barang.
+     *
      * @return Collection<int, Location>
      */
     private function activeLocations()
@@ -160,6 +164,8 @@ class LostFoundController extends Controller
     }
 
     /**
+     * Daftar kategori barang aktif untuk dropdown formulir barang.
+     *
      * @return Collection<int, Category>
      */
     private function activeItemCategories()

@@ -7,12 +7,13 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
+/** Batasi akses grup rute berdasarkan peran; pelanggaran dicatat ke audit_logs lalu 403. */
 class EnsureUserHasRole
 {
     public function __construct(private readonly SecurityAuditService $auditService) {}
 
     /**
-     * Handle an incoming request.
+     * Tolak request jika peran user tidak termasuk daftar $roles yang diizinkan.
      *
      * @param  Closure(Request): (Response)  $next
      */

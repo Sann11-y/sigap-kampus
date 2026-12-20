@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
+/** Ekspor rekap laporan fasilitas sebagai CSV streaming (aman dari formula injection). */
 class RecapExportController extends Controller
 {
     public function __construct(

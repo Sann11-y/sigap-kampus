@@ -7,10 +7,11 @@ use App\Models\Location;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 
+/** Pengelolaan master lokasi & kategori dengan pola soft deactivation (tanpa DELETE). */
 class MasterDataService
 {
     /**
-     * Paginate master locations with optional status and search filters.
+     * Paginasi master lokasi dengan filter status aktif & pencarian.
      *
      * @param  array{status?: string, q?: string}  $filters
      * @return LengthAwarePaginator<int, Location>
@@ -49,7 +50,7 @@ class MasterDataService
     }
 
     /**
-     * Create a new campus location record.
+     * Tambah data lokasi kampus baru.
      *
      * @param  array{building_name: string, floor: string, room_name: string, is_active?: bool}  $data
      */
@@ -64,7 +65,7 @@ class MasterDataService
     }
 
     /**
-     * Update an existing campus location record.
+     * Perbarui data lokasi kampus.
      *
      * @param  array{building_name: string, floor: string, room_name: string, is_active?: bool}  $data
      */
@@ -80,9 +81,7 @@ class MasterDataService
         return $location->refresh();
     }
 
-    /**
-     * Toggle soft deactivation state (is_active = 0/1) on a location without using DELETE.
-     */
+    /** Balik status is_active lokasi (soft deactivation, tanpa query DELETE). */
     public function toggleLocationActive(Location $location): Location
     {
         $location->update([
@@ -93,7 +92,7 @@ class MasterDataService
     }
 
     /**
-     * Paginate master categories with optional type, status, and search filters.
+     * Paginasi master kategori dengan filter tipe, status aktif, & pencarian.
      *
      * @param  array{type?: string, status?: string, q?: string}  $filters
      * @return LengthAwarePaginator<int, Category>
@@ -135,7 +134,7 @@ class MasterDataService
     }
 
     /**
-     * Create a new category record.
+     * Tambah data kategori baru.
      *
      * @param  array{name: string, type: string, description?: string|null, is_active?: bool}  $data
      */
@@ -154,7 +153,7 @@ class MasterDataService
     }
 
     /**
-     * Update an existing category record.
+     * Perbarui data kategori.
      *
      * @param  array{name: string, type: string, description?: string|null, is_active?: bool}  $data
      */
@@ -174,9 +173,7 @@ class MasterDataService
         return $category->refresh();
     }
 
-    /**
-     * Toggle soft deactivation state (is_active = 0/1) on a category without using DELETE.
-     */
+    /** Balik status is_active kategori (soft deactivation, tanpa query DELETE). */
     public function toggleCategoryActive(Category $category): Category
     {
         $category->update([

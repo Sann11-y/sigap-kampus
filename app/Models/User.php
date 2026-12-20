@@ -27,6 +27,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
     'remember_token',
     'phone_number',
 ])]
+/** Akun pengguna 4 peran dengan hash Bcrypt otomatis & enkripsi AES-256 nomor telepon. */
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -45,13 +46,12 @@ class User extends Authenticatable
     public const REPORTER_DOSEN = 'dosen';
 
     /**
-     * Get the attributes that should be cast.
-     *
      * @return array<string, string>
      */
     protected function casts(): array
     {
         return [
+            // Hash Bcrypt otomatis & enkripsi AES-256-CBC sisi PHP agar kunci tidak tercatat di log MySQL.
             'password' => 'hashed',
             'phone_number' => 'encrypted',
             'is_active' => 'boolean',
@@ -59,7 +59,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Facility reports submitted by this user.
+     * Laporan fasilitas yang dikirim pengguna ini.
      *
      * @return HasMany<FacilityReport, $this>
      */
@@ -69,7 +69,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Facility reports assigned to this technician.
+     * Tiket perbaikan yang ditugaskan ke teknisi ini.
      *
      * @return HasMany<FacilityReport, $this>
      */
@@ -79,7 +79,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Lost and found items posted by this user.
+     * Barang Lost & Found yang diposting pengguna ini.
      *
      * @return HasMany<LostFoundItem, $this>
      */
@@ -89,7 +89,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Item claims submitted by this user.
+     * Pengajuan klaim barang oleh pengguna ini.
      *
      * @return HasMany<ItemClaim, $this>
      */
@@ -99,7 +99,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Item claims verified by this admin.
+     * Klaim barang yang diverifikasi admin ini.
      *
      * @return HasMany<ItemClaim, $this>
      */
@@ -109,7 +109,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Notifications belonging to this user.
+     * Notifikasi milik pengguna ini.
      *
      * @return HasMany<Notification, $this>
      */
@@ -119,7 +119,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Audit log entries associated with this user.
+     * Entri audit log yang terkait dengan pengguna ini.
      *
      * @return HasMany<AuditLog, $this>
      */
@@ -129,7 +129,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Scope query to active accounts only.
+     * Filter hanya akun aktif.
      *
      * @param  Builder<self>  $query
      * @return Builder<self>
@@ -141,7 +141,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Scope query to a specific application role.
+     * Filter berdasarkan peran aplikasi.
      *
      * @param  Builder<self>  $query
      * @return Builder<self>

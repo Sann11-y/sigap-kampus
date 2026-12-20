@@ -10,6 +10,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
+/** Validasi verifikasi & penugasan tiket atau penolakan oleh Admin Sarpras. */
 class VerifyFacilityReportRequest extends FormRequest
 {
     public function authorize(): bool
@@ -46,12 +47,11 @@ class VerifyFacilityReportRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
-     *
      * @return array<string, array<int, mixed>>
      */
     public function rules(): array
     {
+        // Prioritas & teknisi wajib saat ditugaskan; alasan wajib saat tiket ditolak.
         $isAssigning = $this->input('decision') === FacilityReport::STATUS_DITUGASKAN;
         $isRejecting = $this->input('decision') === FacilityReport::STATUS_DITOLAK;
 

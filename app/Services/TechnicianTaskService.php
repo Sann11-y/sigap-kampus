@@ -12,10 +12,11 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
+/** Layanan tugas perbaikan sisi Petugas Sarpras (dibatasi ketat pada assigned_to milik sendiri). */
 class TechnicianTaskService
 {
     /**
-     * Active task statuses visible under the technician's active tab.
+     * Status tiket aktif yang muncul pada tab tugas aktif teknisi.
      *
      * @var array<int, string>
      */
@@ -26,7 +27,7 @@ class TechnicianTaskService
     ];
 
     /**
-     * Priority values allowed as URL query filters.
+     * Nilai prioritas yang valid sebagai filter URL.
      *
      * @var array<int, string>
      */
@@ -38,7 +39,7 @@ class TechnicianTaskService
     ];
 
     /**
-     * Build dashboard KPI metrics scoped strictly to the assigned technician.
+     * Hitung metrik ringkas tugas khusus teknisi yang sedang login.
      *
      * @return array{
      *     assigned: int,
@@ -75,7 +76,7 @@ class TechnicianTaskService
     }
 
     /**
-     * Paginate repair tasks assigned to the given technician with safe URL filters.
+     * Paginasi daftar tugas teknisi dengan urutan prioritas darurat lebih dulu.
      *
      * @param  array{tab?: string, status?: string, priority?: string, q?: string}  $filters
      * @return LengthAwarePaginator<int, FacilityReport>
@@ -125,6 +126,7 @@ class TechnicianTaskService
 
         $search = trim((string) ($filters['q'] ?? ''));
         if ($search !== '') {
+            // Escape wildcard agar '%' atau '_' di kotak cari diperlakukan sebagai teks biasa.
             $likePattern = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $search).'%';
 
             $query->where(function (Builder $subQuery) use ($likePattern): void {
@@ -145,9 +147,7 @@ class TechnicianTaskService
         return $query->paginate($perPage)->withQueryString();
     }
 
-    /**
-     * Transition an assigned ticket to sedang_dikerjakan and notify the reporter.
-     */
+    /** Ubah status tiket jadi sedang_dikerjakan dan kirim notifikasi ke pelapor. */
     public function startTask(FacilityReport $report, User $technician): FacilityReport
     {
         return DB::transaction(function () use ($report, $technician): FacilityReport {
@@ -169,10 +169,7 @@ class TechnicianTaskService
         });
     }
 
-    /**
-     * Upload repair proof (After) + technician note, transition to menunggu_konfirmasi_admin,
-     * and notify both the reporter and active Admin Sarpras accounts.
-     */
+    /** Simpan foto bukti After + catatan teknisi, ubah ke menunggu_konfirmasi_admin, & kabari pelapor + Admin aktif. */
     public function submitCompletion(
         FacilityReport $report,
         User $technician,
@@ -220,6 +217,7 @@ class TechnicianTaskService
                 return $report->refresh();
             });
         } catch (\Throwable $exception) {
+            // Rollback file bukti baru jika transaksi DB gagal agar tidak jadi file yatim.
             if (Storage::disk('public')->exists($newPhotoPath)) {
                 Storage::disk('public')->delete($newPhotoPath);
             }
@@ -227,6 +225,7 @@ class TechnicianTaskService
             throw $exception;
         }
 
+        // Hapus bukti lama hanya setelah transaksi DB sukses (aman saat revisi/reopen).
         if ($previousPhotoPath !== null && $previousPhotoPath !== $newPhotoPath && Storage::disk('public')->exists($previousPhotoPath)) {
             Storage::disk('public')->delete($previousPhotoPath);
         }
@@ -234,9 +233,7 @@ class TechnicianTaskService
         return $updatedReport;
     }
 
-    /**
-     * Store uploaded repair proof (After) on the public disk with a randomized UUID filename.
-     */
+    /** Simpan foto bukti perbaikan (After) ke disk public dengan nama acak UUID. */
     public function storeRepairProof(UploadedFile $photo): string
     {
         $extension = strtolower($photo->extension() ?: 'jpg');

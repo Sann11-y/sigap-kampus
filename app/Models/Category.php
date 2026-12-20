@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'description',
     'is_active',
 ])]
+/** Master kategori laporan fasilitas & barang (nonaktif lewat is_active). */
 class Category extends Model
 {
     /** @use HasFactory<CategoryFactory> */
@@ -26,8 +27,6 @@ class Category extends Model
     public const TYPE_BARANG = 'barang';
 
     /**
-     * Get the attributes that should be cast.
-     *
      * @return array<string, string>
      */
     protected function casts(): array
@@ -38,7 +37,7 @@ class Category extends Model
     }
 
     /**
-     * Facility reports belonging to this category.
+     * Laporan fasilitas yang memakai kategori ini.
      *
      * @return HasMany<FacilityReport, $this>
      */
@@ -48,7 +47,7 @@ class Category extends Model
     }
 
     /**
-     * Lost and found items belonging to this category.
+     * Barang Lost & Found yang memakai kategori ini.
      *
      * @return HasMany<LostFoundItem, $this>
      */
@@ -58,7 +57,7 @@ class Category extends Model
     }
 
     /**
-     * Scope query to active categories only.
+     * Filter hanya kategori aktif.
      *
      * @param  Builder<self>  $query
      * @return Builder<self>
@@ -70,7 +69,7 @@ class Category extends Model
     }
 
     /**
-     * Scope query to a specific category type.
+     * Filter berdasarkan jenis kategori (fasilitas atau barang).
      *
      * @param  Builder<self>  $query
      * @return Builder<self>

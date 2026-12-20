@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
+/** Manajemen katalog Lost & Found sisi Admin Sarpras (diizinkan memperbarui status akhir barang). */
 class LostFoundController extends Controller
 {
     public function __construct(private readonly LostFoundService $lostFoundService) {}
@@ -135,6 +136,8 @@ class LostFoundController extends Controller
     }
 
     /**
+     * Daftar lokasi aktif untuk dropdown formulir barang.
+     *
      * @return Collection<int, Location>
      */
     private function activeLocations()
@@ -148,6 +151,8 @@ class LostFoundController extends Controller
     }
 
     /**
+     * Daftar kategori barang aktif untuk dropdown formulir barang.
+     *
      * @return Collection<int, Category>
      */
     private function activeItemCategories()

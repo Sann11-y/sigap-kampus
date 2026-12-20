@@ -12,6 +12,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
+/** Panel verifikasi klaim khusus Admin Sarpras — satu-satunya peran yang mendekripsi bukti rahasia. */
 class ItemClaimController extends Controller
 {
     public function __construct(
@@ -60,6 +61,7 @@ class ItemClaimController extends Controller
 
         return view('admin.claims.show', [
             'claim' => $claim,
+            // Dekripsi terjadi otomatis di PHP via cast 'encrypted', bukan lewat fungsi SQL AES_DECRYPT().
             'decryptedSecretProof' => $claim->secret_proof_description,
         ]);
     }

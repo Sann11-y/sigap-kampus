@@ -8,6 +8,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
+/** Validasi ubah master kategori dengan pengecualian unik untuk ID kategori saat ini. */
 class UpdateCategoryRequest extends FormRequest
 {
     public function authorize(): bool

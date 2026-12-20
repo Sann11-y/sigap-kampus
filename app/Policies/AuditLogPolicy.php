@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Models\AuditLog;
 use App\Models\User;
 
+/** Audit log bersifat read-only & append-only: hanya Superadmin yang boleh membaca. */
 class AuditLogPolicy
 {
     public function viewAny(User $user): bool
@@ -19,6 +20,7 @@ class AuditLogPolicy
 
     public function create(User $user): bool
     {
+        // Penulisan log dilakukan sistem/trigger, bukan aksi CRUD manual pengguna.
         return false;
     }
 

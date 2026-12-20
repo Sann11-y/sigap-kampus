@@ -9,6 +9,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
+/** Dasbor Admin Sarpras: agregat operasional dari view SQL v_rekap_statistik_sigap. */
 class DashboardController extends Controller
 {
     public function __invoke(Request $request): View

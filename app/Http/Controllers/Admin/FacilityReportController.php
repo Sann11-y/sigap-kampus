@@ -16,6 +16,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
+/** Panel Admin Sarpras untuk verifikasi, penugasan teknisi, penolakan, konfirmasi selesai, & reopen tiket. */
 class FacilityReportController extends Controller
 {
     public function __construct(

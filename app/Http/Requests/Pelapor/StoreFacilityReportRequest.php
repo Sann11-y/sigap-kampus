@@ -9,6 +9,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
+/** Validasi laporan fasilitas baru: foto Before wajib & tanpa input priority dari pelapor. */
 class StoreFacilityReportRequest extends FormRequest
 {
     public function authorize(): bool
@@ -31,8 +32,6 @@ class StoreFacilityReportRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
-     *
      * @return array<string, array<int, mixed>>
      */
     public function rules(): array

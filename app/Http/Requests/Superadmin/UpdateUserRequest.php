@@ -9,6 +9,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
+/** Validasi ubah data & peran akun oleh Superadmin dengan pengaman anti self-demotion/deactivation. */
 class UpdateUserRequest extends FormRequest
 {
     private string $denialReason = 'superadmin_user_update_forbidden';
@@ -24,6 +25,7 @@ class UpdateUserRequest extends FormRequest
             return false;
         }
 
+        // Cegah Superadmin menurunkan peran atau menonaktifkan akunnya sendiri.
         if ($actor->id === $target->id) {
             $incomingRole = trim((string) $this->input('role', $target->role));
             if ($incomingRole !== User::ROLE_SUPERADMIN) {

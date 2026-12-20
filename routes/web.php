@@ -23,6 +23,7 @@ use App\Http\Controllers\Superadmin\UserController as SuperadminUserController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
+// Zona publik: statistik agregat & katalog barang anonim (tanpa identitas pelapor).
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::prefix('lost-found')
@@ -34,11 +35,13 @@ Route::prefix('lost-found')
             ->name('show');
     });
 
+// Khusus tamu; sengaja tanpa rute /register karena akun hanya dibuat oleh Superadmin.
 Route::middleware(['guest', 'no-cache'])->group(function (): void {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
     Route::post('/login', [LoginController::class, 'store'])->name('login.store');
 });
 
+// Zona login (wajib aktif & anti-cache); seluruh mutasi tanpa rute DELETE (Zero-DELETE).
 Route::middleware(['auth', 'active', 'no-cache'])->group(function (): void {
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 
@@ -50,10 +53,12 @@ Route::middleware(['auth', 'active', 'no-cache'])->group(function (): void {
     Route::patch('/notifikasi/read-all', [NotificationController::class, 'markAllAsRead'])->name('notifications.read-all');
     Route::patch('/notifikasi/{notification}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
 
+    // Ditempatkan di luar prefix pelapor agar URL publik /lost-found/{item}/claims tetap rapi.
     Route::post('/lost-found/{item}/claims', [PelaporItemClaimController::class, 'store'])
         ->middleware('role:'.User::ROLE_PELAPOR)
         ->name('pelapor.claims.store');
 
+    // Wilayah Pelapor (mahasiswa & dosen): hanya kelola laporan dan klaim milik sendiri.
     Route::prefix('pelapor')
         ->name('pelapor.')
         ->middleware('role:'.User::ROLE_PELAPOR)
@@ -85,6 +90,7 @@ Route::middleware(['auth', 'active', 'no-cache'])->group(function (): void {
             Route::get('/klaim-saya', [PelaporItemClaimController::class, 'index'])->name('claims.index');
         });
 
+    // Wilayah Petugas Sarpras: hanya tiket perbaikan yang ditugaskan kepadanya.
     Route::prefix('petugas')
         ->name('petugas.')
         ->middleware('role:'.User::ROLE_PETUGAS)
@@ -99,6 +105,7 @@ Route::middleware(['auth', 'active', 'no-cache'])->group(function (): void {
                 });
         });
 
+    // Wilayah Admin Sarpras: operasional tiket, master data (soft deactivation), klaim, & export CSV.
     Route::prefix('admin')
         ->name('admin.')
         ->middleware('role:'.User::ROLE_ADMIN)
@@ -174,6 +181,7 @@ Route::middleware(['auth', 'active', 'no-cache'])->group(function (): void {
                 });
         });
 
+    // Wilayah Superadmin: manajemen akun & pantau audit log (read-only).
     Route::prefix('superadmin')
         ->name('superadmin.')
         ->middleware('role:'.User::ROLE_SUPERADMIN)

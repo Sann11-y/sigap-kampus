@@ -10,6 +10,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
+/** Validasi edit laporan menunggu verifikasi; foto Before bersifat opsional (nullable) saat edit. */
 class UpdateFacilityReportRequest extends FormRequest
 {
     public function authorize(): bool
@@ -46,12 +47,11 @@ class UpdateFacilityReportRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
-     *
      * @return array<string, array<int, mixed>>
      */
     public function rules(): array
     {
+        // Izinkan lokasi/kategori asal tetap lolos validasi meski sudah dinonaktifkan.
         $report = $this->route('report');
         $currentLocationId = $report instanceof FacilityReport ? $report->location_id : null;
         $currentCategoryId = $report instanceof FacilityReport ? $report->category_id : null;

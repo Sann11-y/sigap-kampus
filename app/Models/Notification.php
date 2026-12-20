@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'target_url',
     'is_read',
 ])]
+/** Notifikasi in-app per pengguna (fasilitas, lost_found, keamanan). */
 class Notification extends Model
 {
     /** @use HasFactory<NotificationFactory> */
@@ -31,8 +32,6 @@ class Notification extends Model
     public const TYPE_KEAMANAN = 'keamanan';
 
     /**
-     * Get the attributes that should be cast.
-     *
      * @return array<string, string>
      */
     protected function casts(): array
@@ -43,7 +42,7 @@ class Notification extends Model
     }
 
     /**
-     * Recipient user of this notification.
+     * Penerima notifikasi ini.
      *
      * @return BelongsTo<User, $this>
      */
@@ -53,7 +52,7 @@ class Notification extends Model
     }
 
     /**
-     * Scope query to unread notifications.
+     * Filter notifikasi yang belum dibaca.
      *
      * @param  Builder<self>  $query
      * @return Builder<self>
@@ -65,7 +64,7 @@ class Notification extends Model
     }
 
     /**
-     * Scope query to notifications for a specific user.
+     * Filter notifikasi milik user tertentu.
      *
      * @param  Builder<self>  $query
      * @return Builder<self>

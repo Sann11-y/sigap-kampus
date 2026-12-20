@@ -6,10 +6,11 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
+/** Pasang header anti-cache agar tombol Back browser tidak menampilkan data sensitif atau token CSRF basi. */
 class PreventPageCaching
 {
     /**
-     * Prevent browser BFCache from serving stale CSRF tokens or authenticated views.
+     * Nonaktifkan penyimpanan cache browser pada respons halaman auth & terautentikasi.
      *
      * @param  Closure(Request): (Response)  $next
      */

@@ -8,6 +8,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
+/** Validasi tambah master kategori baru oleh Admin Sarpras (unik per pasangan nama+tipe). */
 class StoreCategoryRequest extends FormRequest
 {
     public function authorize(): bool

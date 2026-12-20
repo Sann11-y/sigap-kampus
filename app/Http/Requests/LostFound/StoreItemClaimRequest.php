@@ -9,6 +9,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Validator;
 
+/** Validasi pengajuan klaim barang: anti self-claim & anti klaim ganda yang masih menunggu. */
 class StoreItemClaimRequest extends FormRequest
 {
     public function authorize(): bool
@@ -52,8 +53,6 @@ class StoreItemClaimRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
-     *
      * @return array<string, array<int, string>>
      */
     public function rules(): array
@@ -65,7 +64,7 @@ class StoreItemClaimRequest extends FormRequest
     }
 
     /**
-     * Prevent duplicate pending claim submissions from the same claimant on the same item.
+     * Cegah pengklaim mengirim klaim ganda saat masih ada klaim menunggu pada barang yang sama.
      *
      * @return array<int, callable(Validator): void>
      */

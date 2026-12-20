@@ -7,8 +7,10 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
+/** Pencatat audit keamanan lapisan aplikasi (source = LARAVEL_APP, append-only). */
 class SecurityAuditService
 {
+    /** Catat kegagalan login beserta IP — password tidak pernah masuk log. */
     public function recordLoginFailed(
         Request $request,
         string $identifier,
@@ -33,6 +35,7 @@ class SecurityAuditService
         ]);
     }
 
+    /** Catat pelanggaran otorisasi RBAC/Anti-IDOR (HTTP 403). */
     public function recordAccessDenied(
         Request $request,
         ?User $user,

@@ -13,6 +13,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
+/** CRUD master kategori dengan soft deactivation (tanpa aksi DELETE fisik). */
 class CategoryController extends Controller
 {
     public function __construct(

@@ -7,10 +7,11 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
 
+/** Manajemen akun pengguna khusus Superadmin (password Bcrypt & phone_number AES-256 via Model Cast). */
 class UserManagementService
 {
     /**
-     * Allowed application roles.
+     * Daftar peran aplikasi yang diizinkan.
      *
      * @var array<int, string>
      */
@@ -22,7 +23,7 @@ class UserManagementService
     ];
 
     /**
-     * Build user account summary metrics in a single aggregate query.
+     * Hitung ringkasan jumlah akun per peran & status dalam satu kueri agregat.
      *
      * @return array{
      *     total: int,
@@ -60,7 +61,7 @@ class UserManagementService
     }
 
     /**
-     * Paginate user accounts with safe parameterized role, status, and search filters.
+     * Paginasi akun pengguna dengan filter peran, status, & pencarian berparameter.
      *
      * @param  array{role?: string, status?: string, q?: string}  $filters
      * @return LengthAwarePaginator<int, User>
@@ -83,6 +84,7 @@ class UserManagementService
 
         $search = trim((string) ($filters['q'] ?? ''));
         if ($search !== '') {
+            // Escape wildcard agar '%' atau '_' di kotak cari diperlakukan sebagai teks biasa.
             $likePattern = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $search).'%';
 
             $query->where(function (Builder $subQuery) use ($likePattern): void {
@@ -102,8 +104,7 @@ class UserManagementService
     }
 
     /**
-     * Create a new user account. Password is automatically hashed with Bcrypt ($2y$)
-     * and phone_number is pre-storage encrypted with AES-256-CBC via Eloquent model casts.
+     * Buat akun baru; hashing password & enkripsi phone_number otomatis lewat casts() Model User.
      *
      * @param  array{
      *     identity_number: string,
@@ -137,8 +138,7 @@ class UserManagementService
     }
 
     /**
-     * Update user profile, role, or activation status. Changing role or is_active triggers
-     * MySQL trg_users_after_update with USER() while excluding password and phone_number.
+     * Perbarui akun; perubahan role/is_active otomatis dicatat trigger trg_users_after_update.
      *
      * @param  array{
      *     identity_number: string,
@@ -173,9 +173,7 @@ class UserManagementService
         return $target->refresh();
     }
 
-    /**
-     * Reset a user's password securely (Bcrypt $2y$) and rotate remember_token.
-     */
+    /** Reset sandi (Bcrypt) sekaligus putar remember_token agar sesi "ingat saya" lama hangus. */
     public function resetPassword(User $target, string $newPassword): User
     {
         $target->forceFill([
@@ -186,9 +184,7 @@ class UserManagementService
         return $target->refresh();
     }
 
-    /**
-     * Toggle soft deactivation state (is_active = 0/1) on a user account without using DELETE.
-     */
+    /** Balik status is_active akun (soft deactivation, tanpa query DELETE). */
     public function toggleActive(User $target): User
     {
         $target->update([

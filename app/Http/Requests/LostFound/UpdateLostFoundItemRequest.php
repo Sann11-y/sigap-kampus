@@ -11,6 +11,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
+/** Validasi edit barang Lost & Found; hanya Admin yang diizinkan mengirim perubahan status. */
 class UpdateLostFoundItemRequest extends FormRequest
 {
     public function authorize(): bool
@@ -49,12 +50,11 @@ class UpdateLostFoundItemRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
-     *
      * @return array<string, array<int, mixed>>
      */
     public function rules(): array
     {
+        // Izinkan lokasi/kategori asal tetap lolos validasi meski sudah dinonaktifkan.
         $item = $this->route('item');
         $currentLocationId = $item instanceof LostFoundItem ? $item->location_id : null;
         $currentCategoryId = $item instanceof LostFoundItem ? $item->category_id : null;

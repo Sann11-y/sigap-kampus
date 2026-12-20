@@ -16,6 +16,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
+/** Alur pelaporan fasilitas sisi Pelapor: buat, lihat, edit sebelum diverifikasi, & rating akhir. */
 class FacilityReportController extends Controller
 {
     public function __construct(
@@ -68,6 +69,7 @@ class FacilityReportController extends Controller
 
     public function store(StoreFacilityReportRequest $request): RedirectResponse
     {
+        // Sengaja gunakan safe()->only(...) agar field sensitif seperti priority tidak bisa disusupkan pelapor.
         $report = $this->reportService->createForReporter(
             $request->user(),
             $request->safe()->only(['location_id', 'category_id', 'title', 'description']),
@@ -126,6 +128,7 @@ class FacilityReportController extends Controller
             abort(403, 'Anda hanya dapat menyunting laporan milik sendiri yang masih berstatus Menunggu Verifikasi.');
         }
 
+        // Sertakan lokasi/kategori lama meski sudah dinonaktifkan agar dropdown edit tetap menampilkan nilai asal.
         $locations = Location::query()
             ->where(function ($query) use ($report): void {
                 $query->where('is_active', true)->orWhere('id', $report->location_id);

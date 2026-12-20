@@ -13,6 +13,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
+/** Manajemen akun terpusat Superadmin (pengganti /register) dengan soft deactivation. */
 class UserController extends Controller
 {
     public function __construct(
@@ -84,6 +85,7 @@ class UserController extends Controller
     public function update(UpdateUserRequest $request, User $user): RedirectResponse
     {
         $validated = $request->validated();
+        // Cegah Superadmin menonaktifkan akunnya sendiri lewat manipulasi form edit.
         $validated['is_active'] = $request->user()->id === $user->id
             ? true
             : $request->boolean('is_active', $user->is_active);

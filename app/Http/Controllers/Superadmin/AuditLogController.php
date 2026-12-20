@@ -10,6 +10,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
+/** Pemantauan audit log keamanan read-only khusus Superadmin beserta diff & ringkasan anomali. */
 class AuditLogController extends Controller
 {
     public function __construct(
@@ -50,6 +51,7 @@ class AuditLogController extends Controller
             'q' => $search,
         ]);
 
+        // Siapkan diff old_values vs new_values per baris untuk modal JSON Diff Viewer.
         $diffPayloads = [];
         foreach ($auditLogs as $log) {
             $diffPayloads[$log->id] = $this->auditLogService->buildDiffPayload($log);

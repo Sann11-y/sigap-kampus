@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
+/** Kotak masuk notifikasi pribadi dengan proteksi Anti-IDOR lewat NotificationPolicy. */
 class NotificationController extends Controller
 {
     public function index(Request $request): View
@@ -48,6 +49,7 @@ class NotificationController extends Controller
     ): RedirectResponse {
         $user = $request->user();
 
+        // Tolak dan catat ke audit log jika user memanipulasi ID notifikasi milik orang lain.
         if (Gate::forUser($user)->denies('markAsRead', $notification)) {
             $auditService->recordAccessDenied(
                 $request,

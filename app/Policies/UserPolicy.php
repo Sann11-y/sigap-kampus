@@ -4,6 +4,7 @@ namespace App\Policies;
 
 use App\Models\User;
 
+/** Manajemen akun khusus Superadmin dengan pengaman anti self-lockout. */
 class UserPolicy
 {
     public function viewAny(User $actor): bool
@@ -26,9 +27,7 @@ class UserPolicy
         return $actor->isSuperadmin();
     }
 
-    /**
-     * Superadmin cannot demote or deactivate their own account.
-     */
+    /** Cegah Superadmin menurunkan peran atau menonaktifkan akunnya sendiri. */
     public function changePrivilegeOrStatus(User $actor, User $target): bool
     {
         return $actor->isSuperadmin() && $actor->id !== $target->id;
@@ -36,6 +35,7 @@ class UserPolicy
 
     public function delete(User $actor, User $target): bool
     {
+        // Zero-DELETE: penonaktifan akun wajib melalui is_active = false.
         return false;
     }
 }

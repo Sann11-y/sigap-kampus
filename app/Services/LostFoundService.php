@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
+/** Layanan katalog publik, postingan pelapor, & pengelolaan admin untuk modul Lost & Found. */
 class LostFoundService
 {
     /**
@@ -32,7 +33,7 @@ class LostFoundService
     ];
 
     /**
-     * Paginate public Lost & Found catalog strictly omitting reporter_id and reporter PII.
+     * Paginasi katalog publik — sengaja tidak memilih reporter_id agar identitas pelapor aman.
      *
      * @param  array{type?: string, status?: string, category_id?: int|string, q?: string}  $filters
      * @return LengthAwarePaginator<int, LostFoundItem>
@@ -66,9 +67,7 @@ class LostFoundService
         return $query->paginate($perPage)->withQueryString();
     }
 
-    /**
-     * Load a single public item record strictly without reporter identity columns.
-     */
+    /** Muat detail 1 barang publik tanpa kolom identitas pelapor. */
     public function loadPublicItem(int $itemId): ?LostFoundItem
     {
         return LostFoundItem::query()
@@ -95,7 +94,7 @@ class LostFoundService
     }
 
     /**
-     * Paginate items posted by a specific reporter.
+     * Paginasi barang yang diposting pelapor tertentu.
      *
      * @param  array{type?: string, status?: string, q?: string}  $filters
      * @return LengthAwarePaginator<int, LostFoundItem>
@@ -118,7 +117,7 @@ class LostFoundService
     }
 
     /**
-     * Paginate full catalog for Admin Sarpras management.
+     * Paginasi katalog lengkap untuk manajemen Admin Sarpras.
      *
      * @param  array{type?: string, status?: string, category_id?: int|string, q?: string}  $filters
      * @return LengthAwarePaginator<int, LostFoundItem>
@@ -146,7 +145,7 @@ class LostFoundService
     }
 
     /**
-     * Create a new Lost & Found item with conditional storage_location enforcement.
+     * Buat data barang baru; storage_location hanya disimpan bila tipe barang = ditemukan.
      *
      * @param  array{
      *     type: string,
@@ -200,7 +199,7 @@ class LostFoundService
     }
 
     /**
-     * Update an existing Lost & Found item with conditional storage_location enforcement.
+     * Perbarui data barang; perubahan status langsung hanya diizinkan untuk Admin.
      *
      * @param  array{
      *     type: string,
@@ -253,6 +252,7 @@ class LostFoundService
             $updates['item_photo_path'] = $newPhotoPath;
         }
 
+        // Jika ganti foto gagal di DB, hapus foto baru agar tidak jadi file yatim.
         try {
             $item->update($updates);
         } catch (\Throwable $exception) {
@@ -270,9 +270,7 @@ class LostFoundService
         return $item->refresh();
     }
 
-    /**
-     * Generate a unique monthly sequential code in format LNF-YYYYMM-XXX.
-     */
+    /** Buat kode barang bulanan unik berformat LNF-YYYYMM-XXX (lockForUpdate cegah duplikasi). */
     public function generateItemCode(): string
     {
         $prefix = 'LNF-'.now()->format('Ym').'-';
@@ -300,9 +298,7 @@ class LostFoundService
         return $candidate;
     }
 
-    /**
-     * Store item photo on the public disk with a randomized UUID filename.
-     */
+    /** Simpan foto barang ke disk public dengan nama acak UUID. */
     public function storeItemPhoto(UploadedFile $photo): string
     {
         $extension = strtolower($photo->extension() ?: 'jpg');
@@ -334,6 +330,7 @@ class LostFoundService
 
         $search = trim((string) ($filters['q'] ?? ''));
         if ($search !== '') {
+            // Escape wildcard agar '%' atau '_' di kotak cari diperlakukan sebagai teks biasa.
             $likePattern = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $search).'%';
 
             $query->where(function (Builder $subQuery) use ($likePattern): void {

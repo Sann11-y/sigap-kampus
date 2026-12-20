@@ -7,6 +7,7 @@ use App\Services\SecurityAuditService;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Gate;
 
+/** Otorisasi toggle aktif/nonaktif akun; cegah Superadmin menonaktifkan dirinya sendiri. */
 class ToggleUserStatusRequest extends FormRequest
 {
     public function authorize(): bool

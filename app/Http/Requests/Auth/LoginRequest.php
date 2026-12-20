@@ -5,6 +5,7 @@ namespace App\Http\Requests\Auth;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 
+/** Validasi input login tunggal (Email/NIM/NIDN/NIP) dan pembentuk kunci rate limiter. */
 class LoginRequest extends FormRequest
 {
     public function authorize(): bool
@@ -13,8 +14,6 @@ class LoginRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
-     *
      * @return array<string, array<int, string>>
      */
     public function rules(): array
@@ -37,6 +36,7 @@ class LoginRequest extends FormRequest
         ];
     }
 
+    /** Gabungkan identifier (lowercase) + IP agar rate limit menarget kombinasi akun dan asal request. */
     public function throttleKey(): string
     {
         return Str::transliterate(

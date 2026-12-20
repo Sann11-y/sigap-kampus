@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
+/** Validasi pembuatan akun baru oleh Superadmin (reporter_type wajib hanya untuk Pelapor). */
 class StoreUserRequest extends FormRequest
 {
     public function authorize(): bool
@@ -57,6 +58,7 @@ class StoreUserRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email:rfc', 'max:255', Rule::unique('users', 'email')],
             'role' => ['required', Rule::in(UserManagementService::FILTERABLE_ROLES)],
+            // Jenis pelapor (mahasiswa/dosen) hanya wajib saat peran akun = pelapor.
             'reporter_type' => [
                 Rule::when(
                     $this->input('role') === User::ROLE_PELAPOR,

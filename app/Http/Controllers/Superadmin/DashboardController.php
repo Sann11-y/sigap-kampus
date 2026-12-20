@@ -9,6 +9,7 @@ use App\Services\UserManagementService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
+/** Dasbor ringkasan Superadmin: statistik akun, peringatan anomali, & 8 audit log terbaru. */
 class DashboardController extends Controller
 {
     public function __construct(

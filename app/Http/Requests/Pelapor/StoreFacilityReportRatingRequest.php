@@ -7,6 +7,7 @@ use App\Services\SecurityAuditService;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Gate;
 
+/** Validasi rating kepuasan (1-5) — hanya boleh dikirim sekali setelah tiket Selesai. */
 class StoreFacilityReportRatingRequest extends FormRequest
 {
     public function authorize(): bool
@@ -47,8 +48,6 @@ class StoreFacilityReportRatingRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
-     *
      * @return array<string, array<int, mixed>>
      */
     public function rules(): array

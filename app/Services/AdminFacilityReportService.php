@@ -9,10 +9,11 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 
+/** Layanan triase, penugasan, penolakan, konfirmasi selesai, dan reopen tiket untuk Admin Sarpras. */
 class AdminFacilityReportService
 {
     /**
-     * All facility report statuses allowed as URL filters.
+     * Daftar status tiket yang diizinkan sebagai filter URL.
      *
      * @var array<int, string>
      */
@@ -26,7 +27,7 @@ class AdminFacilityReportService
     ];
 
     /**
-     * All priority levels allowed for triage and filtering.
+     * Daftar tingkat prioritas yang valid untuk triase & filter.
      *
      * @var array<int, string>
      */
@@ -38,7 +39,7 @@ class AdminFacilityReportService
     ];
 
     /**
-     * Build Admin Sarpras queue summary metrics in a single aggregate query.
+     * Hitung ringkasan antrean tiket Admin dalam satu kueri agregat.
      *
      * @return array{
      *     total: int,
@@ -76,7 +77,7 @@ class AdminFacilityReportService
     }
 
     /**
-     * Paginate facility reports for Admin Sarpras with safe parameterized filters.
+     * Paginasi daftar tiket Admin dengan filter berparameter & urutan prioritas kerja.
      *
      * @param  array{status?: string, priority?: string, location_id?: int|null, category_id?: int|null, q?: string}  $filters
      * @return LengthAwarePaginator<int, FacilityReport>
@@ -113,6 +114,7 @@ class AdminFacilityReportService
 
         $search = trim((string) ($filters['q'] ?? ''));
         if ($search !== '') {
+            // Escape wildcard agar input '%' atau '_' dicari sebagai karakter biasa.
             $likePattern = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $search).'%';
 
             $query->where(function (Builder $subQuery) use ($likePattern): void {
@@ -149,9 +151,7 @@ class AdminFacilityReportService
             ->withQueryString();
     }
 
-    /**
-     * Verify a pending facility report, assign priority and technician, and notify both parties.
-     */
+    /** Verifikasi tiket menunggu, tetapkan prioritas & teknisi, lalu kirim notifikasi ke kedua pihak. */
     public function assignReport(
         FacilityReport $report,
         User $admin,
@@ -198,9 +198,7 @@ class AdminFacilityReportService
         });
     }
 
-    /**
-     * Reject a pending facility report with mandatory admin reason and notify the reporter.
-     */
+    /** Tolak tiket dengan alasan wajib admin dan kabari pelapor. */
     public function rejectReport(FacilityReport $report, User $admin, string $adminNote): FacilityReport
     {
         $cleanNote = trim($adminNote);
@@ -226,9 +224,7 @@ class AdminFacilityReportService
         });
     }
 
-    /**
-     * Confirm technician repair completion, mark ticket as selesai, and notify reporter and technician.
-     */
+    /** Konfirmasi bukti teknisi, tandai selesai, lalu beri notifikasi pelapor & teknisi. */
     public function confirmCompletion(FacilityReport $report, User $admin, ?string $adminNote = null): FacilityReport
     {
         $cleanNote = $adminNote !== null && trim($adminNote) !== '' ? trim($adminNote) : $report->admin_note;
@@ -266,9 +262,7 @@ class AdminFacilityReportService
         });
     }
 
-    /**
-     * Reopen a repair ticket for technician revision when proof or work is unsatisfactory.
-     */
+    /** Buka ulang tiket ke teknisi jika bukti atau hasil perbaikan belum memadai. */
     public function reopenReport(FacilityReport $report, User $admin, string $adminNote): FacilityReport
     {
         $cleanNote = trim($adminNote);

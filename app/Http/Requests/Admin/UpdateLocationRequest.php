@@ -8,6 +8,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
+/** Validasi ubah master lokasi dengan pengecualian unik untuk ID lokasi saat ini. */
 class UpdateLocationRequest extends FormRequest
 {
     public function authorize(): bool

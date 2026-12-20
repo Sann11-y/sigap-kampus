@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Models\FacilityReport;
 use App\Models\User;
 
+/** Batas kepemilikan laporan fasilitas per peran (Anti-IDOR & alur status ketat). */
 class FacilityReportPolicy
 {
     public function viewAny(User $user): bool
@@ -24,6 +25,7 @@ class FacilityReportPolicy
 
     public function update(User $user, FacilityReport $facilityReport): bool
     {
+        // Edit terkunci otomatis begitu tiket diverifikasi admin.
         return $user->isPelapor()
             && $facilityReport->reporter_id === $user->id
             && $facilityReport->status === FacilityReport::STATUS_MENUNGGU_VERIFIKASI;
@@ -80,6 +82,7 @@ class FacilityReportPolicy
 
     public function delete(User $user, FacilityReport $facilityReport): bool
     {
+        // Zero-DELETE: tiket tidak pernah dihapus fisik dari aplikasi.
         return false;
     }
 }

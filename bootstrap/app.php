@@ -17,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Alias singkat dipakai di routes/web.php agar deklarasi grup tetap ringkas.
         $middleware->alias([
             'role' => EnsureUserHasRole::class,
             'active' => EnsureUserIsActive::class,
@@ -25,6 +26,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->redirectGuestsTo(fn (): string => route('login'));
 
+        // Arahkan user yang sudah login ke dashboard perannya, bukan /home bawaan Laravel.
         $middleware->redirectUsersTo(function (Request $request): string {
             $user = $request->user();
 
@@ -36,6 +38,7 @@ return Application::configure(basePath: dirname(__DIR__))
         });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Cegah field sensitif tersimpan plaintext di sesi file saat validasi gagal.
         $exceptions->dontFlash([
             'current_password',
             'password',
@@ -48,6 +51,7 @@ return Application::configure(basePath: dirname(__DIR__))
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
 
+        // Ubah error 419 (CSRF basi multi-tab) di login/logout jadi redirect ramah, sisanya pakai handler default.
         $exceptions->render(function (HttpExceptionInterface $exception, Request $request) {
             if ($exception->getStatusCode() !== 419 || $request->expectsJson()) {
                 return null;

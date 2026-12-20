@@ -28,6 +28,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'rating_comment',
     'completed_at',
 ])]
+/** Tiket laporan kerusakan fasilitas beserta alur status, prioritas, & rating akhir. */
 class FacilityReport extends Model
 {
     /** @use HasFactory<FacilityReportFactory> */
@@ -54,8 +55,6 @@ class FacilityReport extends Model
     public const STATUS_DITOLAK = 'ditolak';
 
     /**
-     * Get the attributes that should be cast.
-     *
      * @return array<string, string>
      */
     protected function casts(): array
@@ -67,7 +66,7 @@ class FacilityReport extends Model
     }
 
     /**
-     * User who submitted this facility report.
+     * Pengguna pengirim laporan fasilitas.
      *
      * @return BelongsTo<User, $this>
      */
@@ -77,7 +76,7 @@ class FacilityReport extends Model
     }
 
     /**
-     * Technician assigned to repair this facility report.
+     * Teknisi yang ditugaskan menangani tiket ini.
      *
      * @return BelongsTo<User, $this>
      */
@@ -87,7 +86,7 @@ class FacilityReport extends Model
     }
 
     /**
-     * Campus location of the reported facility issue.
+     * Lokasi ruangan/gedung tempat kendala terjadi.
      *
      * @return BelongsTo<Location, $this>
      */
@@ -97,7 +96,7 @@ class FacilityReport extends Model
     }
 
     /**
-     * Facility category of this report.
+     * Kategori kerusakan fasilitas.
      *
      * @return BelongsTo<Category, $this>
      */
@@ -107,7 +106,7 @@ class FacilityReport extends Model
     }
 
     /**
-     * Scope query to a specific workflow status.
+     * Filter berdasarkan status tiket.
      *
      * @param  Builder<self>  $query
      * @return Builder<self>
@@ -119,7 +118,7 @@ class FacilityReport extends Model
     }
 
     /**
-     * Scope query to reports assigned to a given technician.
+     * Filter tiket yang ditugaskan ke teknisi tertentu.
      *
      * @param  Builder<self>  $query
      * @return Builder<self>
@@ -131,7 +130,7 @@ class FacilityReport extends Model
     }
 
     /**
-     * Scope query to reports submitted by a given reporter.
+     * Filter tiket yang dikirim pelapor tertentu.
      *
      * @param  Builder<self>  $query
      * @return Builder<self>

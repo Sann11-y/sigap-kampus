@@ -13,6 +13,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
+/** CRUD master lokasi dengan soft deactivation (tanpa aksi DELETE fisik). */
 class LocationController extends Controller
 {
     public function __construct(

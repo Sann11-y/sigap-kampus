@@ -6,18 +6,17 @@ use App\Models\FacilityReport;
 use Carbon\Carbon;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
+/** Ekspor CSV rekap fasilitas via streaming dengan sanitasi formula injection. */
 class CsvRecapExportService
 {
     /**
-     * Formula trigger prefixes that must be neutralized against CSV Injection (OWASP).
+     * Awalan formula spreadsheet yang wajib dinetralkan (mitigasi OWASP CSV Injection).
      *
      * @var array<int, string>
      */
     private const FORMULA_PREFIXES = ['=', '+', '-', '@', "\t", "\r"];
 
-    /**
-     * Neutralize spreadsheet formula payloads (CSV / Formula Injection protection).
-     */
+    /** Netralkan payload formula agar sel teks tidak dieksekusi saat dibuka di Excel. */
     public function sanitizeCell(mixed $value): string
     {
         if ($value === null) {
@@ -45,8 +44,7 @@ class CsvRecapExportService
     }
 
     /**
-     * Stream an operational facility report CSV export safely without loading all rows into memory.
-     * Never includes PII/secret columns (phone_number, password, secret_proof_description).
+     * Stream CSV per 200 baris agar hemat memori; kolom PII/rahasia sengaja dikecualikan.
      *
      * @param  array{status?: string, priority?: string, date_from?: string, date_to?: string}  $filters
      */
@@ -61,7 +59,7 @@ class CsvRecapExportService
                 return;
             }
 
-            // UTF-8 BOM for proper Excel character rendering.
+            // BOM UTF-8 agar karakter non-ASCII terbaca rapi saat dibuka langsung di Excel.
             fwrite($output, "\xEF\xBB\xBF");
 
             fputcsv($output, [

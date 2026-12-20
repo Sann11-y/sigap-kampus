@@ -8,6 +8,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
+/** Validasi keputusan verifikasi klaim barang (catatan wajib saat ditolak). */
 class VerifyItemClaimRequest extends FormRequest
 {
     public function authorize(): bool
@@ -44,8 +45,6 @@ class VerifyItemClaimRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
-     *
      * @return array<string, array<int, mixed>>
      */
     public function rules(): array

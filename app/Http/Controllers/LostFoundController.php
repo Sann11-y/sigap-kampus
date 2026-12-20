@@ -9,6 +9,7 @@ use App\Services\LostFoundService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
+/** Katalog publik Lost & Found tanpa mengekspos identitas, email, atau nomor HP pelapor. */
 class LostFoundController extends Controller
 {
     public function __construct(private readonly LostFoundService $lostFoundService) {}
@@ -69,6 +70,7 @@ class LostFoundController extends Controller
                 ->withStatus(ItemClaim::STATUS_MENUNGGU_VERIFIKASI)
                 ->exists();
 
+            // Dipakai blade untuk menyembunyikan tombol klaim bagi pelapor pemilik postingan sendiri.
             $isItemReporter = LostFoundItem::query()
                 ->whereKey($publicItem->id)
                 ->where('reporter_id', $user->id)

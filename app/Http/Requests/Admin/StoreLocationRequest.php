@@ -8,6 +8,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
+/** Validasi tambah master lokasi baru (unik per gedung+lantai+ruangan). */
 class StoreLocationRequest extends FormRequest
 {
     public function authorize(): bool

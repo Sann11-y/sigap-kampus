@@ -15,10 +15,11 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
+/** Layanan laporan fasilitas sisi Pelapor: metrik pribadi, buat tiket unik, edit, & rating. */
 class FacilityReportService
 {
     /**
-     * Valid workflow statuses allowed as URL query filters.
+     * Status alur tiket yang valid sebagai filter URL.
      *
      * @var array<int, string>
      */
@@ -32,7 +33,7 @@ class FacilityReportService
     ];
 
     /**
-     * Build dashboard summary counters scoped strictly to the reporter.
+     * Hitung metrik ringkas dasbor khusus milik pelapor.
      *
      * @return array{
      *     total_reports: int,
@@ -72,7 +73,7 @@ class FacilityReportService
     }
 
     /**
-     * Fetch the latest facility reports submitted by the given reporter.
+     * Ambil daftar laporan terbaru milik pelapor.
      *
      * @return Collection<int, FacilityReport>
      */
@@ -92,7 +93,7 @@ class FacilityReportService
     }
 
     /**
-     * Paginate facility reports owned by the given reporter with safe filters.
+     * Paginasi laporan milik pelapor dengan filter aman.
      *
      * @param  array{status?: string, q?: string}  $filters
      * @return LengthAwarePaginator<int, FacilityReport>
@@ -116,6 +117,7 @@ class FacilityReportService
 
         $search = trim((string) ($filters['q'] ?? ''));
         if ($search !== '') {
+            // Escape wildcard agar input '%' atau '_' dicari sebagai karakter biasa.
             $likePattern = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $search).'%';
 
             $query->where(function (Builder $subQuery) use ($likePattern): void {
@@ -137,7 +139,7 @@ class FacilityReportService
     }
 
     /**
-     * Create a new facility report owned by the reporter with server-enforced defaults.
+     * Simpan laporan baru dengan default server (prioritas sedang, status menunggu verifikasi) & kabari Admin.
      *
      * @param  array{location_id: int|string, category_id: int|string, title: string, description: string}  $data
      */
@@ -181,6 +183,7 @@ class FacilityReportService
                 return $report;
             });
         } catch (\Throwable $exception) {
+            // Bersihkan foto yang terlanjur tersimpan jika transaksi DB gagal agar tidak jadi file yatim.
             if ($photoPath !== null && Storage::disk('public')->exists($photoPath)) {
                 Storage::disk('public')->delete($photoPath);
             }
@@ -190,7 +193,7 @@ class FacilityReportService
     }
 
     /**
-     * Update an editable reporter facility report (strictly whitelisted fields).
+     * Perbarui laporan yang masih menunggu verifikasi (hanya field whitelist).
      *
      * @param  array{location_id: int|string, category_id: int|string, title: string, description: string}  $data
      */
@@ -219,9 +222,7 @@ class FacilityReportService
         return $report->refresh();
     }
 
-    /**
-     * Persist reporter satisfaction rating (1-5) and optional review comment.
-     */
+    /** Simpan penilaian kepuasan (1-5 bintang) beserta komentar opsional. */
     public function submitRating(FacilityReport $report, int $rating, ?string $comment = null): FacilityReport
     {
         $cleanComment = $comment !== null && trim($comment) !== '' ? trim($comment) : null;
@@ -234,9 +235,7 @@ class FacilityReportService
         return $report->refresh();
     }
 
-    /**
-     * Generate a unique monthly sequential ticket code in format FAC-YYYYMM-XXX.
-     */
+    /** Buat kode tiket bulanan unik berformat FAC-YYYYMM-XXX (lockForUpdate cegah tabrakan serentak). */
     public function generateTicketCode(): string
     {
         $prefix = 'FAC-'.now()->format('Ym').'-';
@@ -264,9 +263,7 @@ class FacilityReportService
         return $candidate;
     }
 
-    /**
-     * Store uploaded damage photo on the public disk with a randomized UUID filename.
-     */
+    /** Simpan foto kerusakan awal ke disk public dengan nama acak UUID. */
     public function storeDamagePhoto(UploadedFile $photo): string
     {
         $extension = strtolower($photo->extension() ?: 'jpg');

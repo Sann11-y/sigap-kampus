@@ -8,12 +8,13 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
+/** Paksa logout jika akun dinonaktifkan Superadmin di tengah sesi aktif. */
 class EnsureUserIsActive
 {
     public function __construct(private readonly SecurityAuditService $auditService) {}
 
     /**
-     * Handle an incoming request.
+     * Cek status is_active user di setiap request terautentikasi.
      *
      * @param  Closure(Request): (Response)  $next
      */

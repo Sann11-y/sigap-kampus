@@ -10,6 +10,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
+/** Riwayat dan pengajuan klaim barang oleh Pelapor; bukti rahasia dienkripsi AES-256 via Model Cast. */
 class ItemClaimController extends Controller
 {
     public function __construct(private readonly ItemClaimService $claimService) {}

@@ -13,6 +13,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
+/** Ruang kerja teknisi: hanya menampilkan dan memproses tiket yang ditugaskan kepadanya. */
 class TaskController extends Controller
 {
     public function __construct(

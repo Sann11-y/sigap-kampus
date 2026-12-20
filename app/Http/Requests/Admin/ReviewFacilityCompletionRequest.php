@@ -8,6 +8,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
+/** Validasi konfirmasi selesai atau reopen tiket oleh Admin Sarpras. */
 class ReviewFacilityCompletionRequest extends FormRequest
 {
     public function authorize(): bool
@@ -44,14 +45,13 @@ class ReviewFacilityCompletionRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
-     *
      * @return array<string, array<int, mixed>>
      */
     public function rules(): array
     {
         return [
             'decision' => ['required', Rule::in([FacilityReport::STATUS_SELESAI, 'reopen'])],
+            // Catatan revisi hanya wajib diisi saat admin memilih reopen.
             'admin_note' => [
                 Rule::when(
                     $this->input('decision') === 'reopen',
