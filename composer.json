@@ -1,13 +1,25 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "sann11-y/sigap-kampus",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "SIGAP Kampus — Campus Facility Issue Reporting & Lost-and-Found Management System built with Laravel 13.",
     "keywords": [
         "laravel",
-        "framework"
+        "php",
+        "mysql",
+        "rbac",
+        "campus-management",
+        "lost-and-found",
+        "sigap-kampus"
     ],
-    "license": "MIT",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Said Hasan Nasrallah",
+            "homepage": "https://github.com/Sann11-y",
+            "role": "Lead Developer & System Architect"
+        }
+    ],
     "require": {
         "php": "^8.3",
         "laravel/framework": "^13.17",

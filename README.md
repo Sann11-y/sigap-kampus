@@ -139,6 +139,8 @@ Use this path to evaluate or test the application locally with minimal friction 
    ```
    Open **[http://127.0.0.1:8000](http://127.0.0.1:8000)** in your browser *(or `http://sigap-kampus.test` if using Laravel Herd)*.
 
+   > **Audit Log Note (Quick Start):** When running under `root` instead of `sigap_app`, updating tickets/claims/users will intentionally display the `Trigger Non-sigap_app (root@localhost)` anomaly banner in `/superadmin/audit-logs`—demonstrating the out-of-band DB-user detector in action. Use **Option B** below for a clean zero-anomaly baseline.
+
 ---
 
 ### Option B: Hardened 3-Role MySQL Setup (Optional Least-Privilege Mode)

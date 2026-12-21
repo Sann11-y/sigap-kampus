@@ -1,5 +1,8 @@
 {
     "$schema": "https://www.schemastore.org/package.json",
+    "name": "sigap-kampus",
+    "description": "SIGAP Kampus frontend assets (Tailwind CSS v4, Preline UI v5, Vite 8).",
+    "author": "Said Hasan Nasrallah <https://github.com/Sann11-y>",
     "private": true,
     "type": "module",
     "scripts": {

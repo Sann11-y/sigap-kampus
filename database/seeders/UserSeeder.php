@@ -5,17 +5,15 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
+/** Seeder 7 akun demo netral lintas 4 peran (idempoten via firstOrCreate). */
 class UserSeeder extends Seeder
 {
-    /**
-     * Seed test accounts for all four application roles.
-     */
     public function run(): void
     {
         $users = [
             [
-                'identity_number' => '19250671',
-                'name' => 'Said Hasan Nasrallah',
+                'identity_number' => '19000001',
+                'name' => 'Superadmin SIGAP Kampus',
                 'email' => 'superadmin@sigap.kampus.ac.id',
                 'password' => 'Sigap2026!',
                 'role' => User::ROLE_SUPERADMIN,
@@ -24,8 +22,8 @@ class UserSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'identity_number' => '19251001',
-                'name' => 'Hon Zie Kaori',
+                'identity_number' => '19000002',
+                'name' => 'Admin Sarpras Kampus',
                 'email' => 'admin@sigap.kampus.ac.id',
                 'password' => 'Sigap2026!',
                 'role' => User::ROLE_ADMIN,
@@ -34,8 +32,8 @@ class UserSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'identity_number' => '199003150003',
-                'name' => 'Mayjen Fuad',
+                'identity_number' => '19000003',
+                'name' => 'Budi Santoso (Teknisi)',
                 'email' => 'petugas@sigap.kampus.ac.id',
                 'password' => 'Sigap2026!',
                 'role' => User::ROLE_PETUGAS,
@@ -44,8 +42,8 @@ class UserSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'identity_number' => '19250936',
-                'name' => 'Shabryan Khaylani',
+                'identity_number' => '19000004',
+                'name' => 'Andi Pratama (Teknisi)',
                 'email' => 'petugas2@sigap.kampus.ac.id',
                 'password' => 'Sigap2026!',
                 'role' => User::ROLE_PETUGAS,
@@ -54,8 +52,8 @@ class UserSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'identity_number' => '19250729',
-                'name' => 'Tata Dwi Tama Putra',
+                'identity_number' => '21000001',
+                'name' => 'Raka Wijaya',
                 'email' => 'mahasiswa@sigap.kampus.ac.id',
                 'password' => 'Sigap2026!',
                 'role' => User::ROLE_PELAPOR,
@@ -64,8 +62,8 @@ class UserSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'identity_number' => '19250707',
-                'name' => 'Sheren Putri Toisuta',
+                'identity_number' => '21000002',
+                'name' => 'Nadia Kusuma',
                 'email' => 'mahasiswa2@sigap.kampus.ac.id',
                 'password' => 'Sigap2026!',
                 'role' => User::ROLE_PELAPOR,
@@ -74,8 +72,8 @@ class UserSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'identity_number' => '0415088801',
-                'name' => 'Gibray Rakabumen S.Pg, M.Bg',
+                'identity_number' => '0400000101',
+                'name' => 'Dr. Hendra Gunawan, M.Kom.',
                 'email' => 'dosen@sigap.kampus.ac.id',
                 'password' => 'Sigap2026!',
                 'role' => User::ROLE_PELAPOR,
